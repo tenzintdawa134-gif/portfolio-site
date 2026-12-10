@@ -1,0 +1,42 @@
+# Decisions log
+
+Everything decided while planning the portfolio site (claude.ai chat, Dec 2, 2026). Read this before changing direction on any of it.
+
+## Tech
+- **Plain HTML, CSS, and vanilla JS. No framework, no build step.** Why: Billy is new to Claude Code; it opens by double-clicking and deploys anywhere as-is. Astro was considered and saved for later (it would give each project a clean URL like `/projects/kaizen`).
+- **One data file for all projects** (`data/projects.js`). Adding a project = adding one entry.
+- **Data files are `.js`, not `.json`,** so pages work when opened straight from disk (browsers block `fetch` on `file://`).
+- **One project template** (`project.html?p=<slug>`) renders the 8-part page from data. Same order every time.
+- **Header and footer are injected by `assets/js/site.js`,** so they're edited in one place.
+
+## Content rules
+- **No made-up numbers, ever.** Empty results render as orange TODO boxes. Empty beats fake.
+- **Project status system:** `live` (always shown), `draft` (shown only while `showDrafts: true`), `planned` (small unlinked "On deck" card). This resolves the conflict between "never show half-built pages" and "show MCP and Kaizen placeholders now": set `showDrafts: false` before sharing the site.
+- **Featured order:** MCP AI Business Tool, Kaizen, Data Science Projects, Concert Ticket Alerts. Reorder by strength once results come in.
+- **Copy voice:** punchy, personality-forward, no em dashes, no credential-stacking.
+- **Hero line:** "I find the business problem, then build the AI that fixes it."
+- **About page** includes a short swimming section for personality. Draft copy, to be rewritten in Billy's voice (Phase D).
+- **Salary goal stays out of the repo.** The repo is public.
+
+## Design
+- Warm off-white paper (`#f5f2ea`), near-black ink, signal-orange accent (`#ff5b24`), yellow highlighter marks.
+- Bold 2px outlines with offset shadows on cards and buttons. Bricolage Grotesque for headings, JetBrains Mono for labels, system font for body.
+- Mobile-first. Verified at 320px, 375px, and 1280px with zero horizontal scroll.
+- 404 page joke: "This page went doomscrolling. -10 XP." (a Kaizen nod).
+
+## Hosting and services (prices checked Dec 2026)
+- **Host: Cloudflare Pages** (free: unlimited bandwidth and requests, 500 builds/month, preview link per branch). Build settings: framework None, build command empty, output `/`.
+- Rejected: **Netlify** (free plan is 300 credits/month and each production deploy costs 15, so about 20 deploys/month), **Vercel** (Hobby is non-commercial only; fine but no edge), **GitHub Pages** (free but no preview links). GitHub Pages is the backup.
+- **Domain:** Cloudflare Registrar, at cost, about $10 to $11/yr for a .com. Target: `tenzindawa.com`.
+- **Analytics:** Cloudflare Web Analytics (free, no cookies).
+- **Contact:** `mailto:` link for now. Formspree (free up to 50 submissions/month) if a form is ever needed.
+- **Videos:** YouTube unlisted, embedded via `youtube-nocookie.com/embed/ID`.
+- **Total site cost:** about $11/yr, plus the Claude plan.
+
+## Known limitation
+- Project pages are rendered by JavaScript, and LinkedIn does not run JavaScript, so a shared project link shows the generic site card. Fix in Phase F (a small per-project HTML file with its own meta tags) once the first project is live.
+
+## Verified before handoff
+- All 9 pages: no JS errors, no broken links, no missing files, no horizontal scroll at 320/375/1280px.
+- Works via `file://` and via a local server. Launch mode (`showDrafts: false`) hides drafts correctly.
+- `.claude/settings.json` is valid; `.gitignore` added; no em dashes in any file.

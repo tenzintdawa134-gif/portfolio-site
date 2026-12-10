@@ -1,0 +1,15 @@
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+
+# Claude Code personal settings (stay on your machine)
+.claude/settings.local.json
+
+# Never commit secrets
+.env
+.env.*
