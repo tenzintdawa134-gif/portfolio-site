@@ -22,6 +22,7 @@ Everything decided while planning the portfolio site (claude.ai chat, Dec 2, 202
 - Warm off-white paper (`#f5f2ea`), near-black ink, signal-orange accent (`#ff5b24`), yellow highlighter marks.
 - Bold 2px outlines with offset shadows on cards and buttons. Bricolage Grotesque for headings, JetBrains Mono for labels, system font for body.
 - Mobile-first. Verified at 320px, 375px, and 1280px with zero horizontal scroll.
+- Home page polish (Dec 15, 2026): Billy chose to keep this style and polish it, not switch to a corporate or more playful look. Added a faint graph-paper hero, a "snapshot" card beside the headline (facts only, no photo for now; a headshot can replace it later), a dark "path so far" strip, and a soft band with card-style steps for "How I work".
 - 404 page joke: "This page went doomscrolling. -10 XP." (a Kaizen nod).
 
 ## Hosting and services (prices checked Dec 2026)
