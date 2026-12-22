@@ -174,7 +174,7 @@ Links: live demo [url], GitHub [url], write-up [url]
 ---
 
 ## Before launch
-Run the launch checklist in `BUILD_PLAN.md` section 9. The big one: set `showDrafts: false` in `data/site.js` so unfinished pages are hidden.
+Run the launch checklist in `BUILD_PLAN.md` section 9. The big one: run `python3 scripts/check.py --launch` and fix what it lists. Unfinished pages are already hidden from visitors (`showDrafts: "local"`).
 
 ## Want to work on your laptop sometimes?
 You still can. Clone the repo (`gh repo clone portfolio-site`), run `claude --chrome` in it, and the local setup in `START_HERE.md` applies. Or ask the project to "run this task on my computer". That needs the Claude desktop app with **Settings > Code > Let your phone and claude.ai start sessions here** turned on.

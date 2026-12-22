@@ -58,6 +58,8 @@ portfolio-site/
 ├── index.html / projects.html / project.html / about.html / resume.html / 404.html
 ├── data/site.js                   Your links, email, switches (showDrafts)
 ├── data/projects.js               Every project, one entry each
+├── scripts/                       check.py (finds mistakes), serve.py (preview), hooks/ (check before commit)
+├── _redirects, _headers           Cloudflare rules: hide planning files, safety headers
 ├── assets/css/styles.css          All styling
 ├── assets/js/site.js              Shared header, footer, cards
 ├── assets/js/project.js           The 8-part project page template

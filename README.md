@@ -18,6 +18,11 @@ A fast, static portfolio site. Plain HTML, CSS, and a little JavaScript. No buil
 | `docs/` | Strategy handoff and templates (project write-up, demo script) |
 | `.claude/settings.json` | What Claude Code may run without asking |
 | `.gitignore` | Keeps junk files and secrets out of the repo |
+| `scripts/check.py` | Finds mistakes before they go public |
+| `scripts/serve.py` | Local preview server |
+| `scripts/hooks/pre-commit` | Runs the check before each commit |
+| `.github/workflows/check.yml` | Runs the check on GitHub after each push |
+| `_redirects`, `_headers` | Cloudflare rules: hide planning files, safety headers |
 | `data/site.js` | Your name, links, email, and site switches |
 | `data/projects.js` | Every project. Adding a project = adding one entry here |
 | `assets/css/styles.css` | All styling. Colors and fonts are variables at the top |
@@ -35,10 +40,22 @@ A fast, static portfolio site. Plain HTML, CSS, and a little JavaScript. No buil
 
 ```bash
 cd portfolio-site
-python3 -m http.server 8000
+python3 scripts/serve.py
 ```
 
-Then open http://localhost:8000. Stop it with `Ctrl + C`.
+Then open http://localhost:8000. Stop it with `Ctrl + C`. Add `?view=public` to an address to see that page the way visitors will.
+
+**Check for mistakes** (private info, dead links, em dashes, missing project fields):
+
+```bash
+python3 scripts/check.py
+```
+
+**Run that check before every commit** (set this up once per computer):
+
+```bash
+git config core.hooksPath scripts/hooks
+```
 
 To check mobile: in Chrome, right-click the page, choose **Inspect**, then click the phone icon and pick an iPhone.
 
@@ -59,7 +76,7 @@ To check mobile: in Chrome, right-click the page, choose **Inspect**, then click
    - `featured: true` puts it on the home page (the home page shows the first 4)
    - `status`: `"draft"` while building, `"live"` once it has a demo or write-up
    - `results`: 1 to 3 **real** numbers. Leave `value: null` until you have them
-   - `demo.embed`: a YouTube embed URL (`https://www.youtube.com/embed/VIDEO_ID`) or Loom embed URL (`https://www.loom.com/embed/VIDEO_ID`)
+   - `demo.embed`: a YouTube embed URL (`https://www.youtube-nocookie.com/embed/VIDEO_ID`) or Loom embed URL (`https://www.loom.com/embed/VIDEO_ID`)
 4. Screenshots: make a folder `assets/img/projects/your-slug/`, drop images in, then list them in `built.screenshots`:
    ```js
    screenshots: [
@@ -74,13 +91,13 @@ Every project page follows the same order: title and pitch, results, demo, probl
 
 ## Before you share the link
 
-In `data/site.js`, set:
-
-```js
-showDrafts: false,
+```bash
+python3 scripts/check.py --launch
 ```
 
-That hides every draft card and draft page. Only projects with `status: "live"` show. (Rule: never show half-built pages.) You can also set `showPlanned: false` to hide the "On deck" cards.
+It lists what still stands between the site and a recruiter, like placeholder links or a placeholder resume.
+
+Drafts are already hidden from visitors: `showDrafts: "local"` in `data/site.js` shows them only on your computer. (Rule: never show half-built pages.) You can also set `showPlanned: false` to hide the "On deck" cards.
 
 ## Deploy (free) with Cloudflare Pages
 
@@ -109,5 +126,4 @@ Bought it elsewhere? See section 5 of `BUILD_PLAN.md`.
 ## Later upgrades (when you want them)
 
 - Move to Astro so each project gets its own clean URL (`/projects/kaizen`) and better link previews.
-- Add a social preview image (`og:image`).
 - Add simple privacy-friendly analytics to see which projects recruiters open.

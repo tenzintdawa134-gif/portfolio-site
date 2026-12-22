@@ -81,9 +81,9 @@ Why this stack: one Cloudflare account handles hosting, domain, HTTPS, and analy
 - [ ] **1.7 Preview the site locally.**
   - How: ask Claude Code to start it, or run it yourself:
     ```bash
-    python3 -m http.server 8000
+    python3 scripts/serve.py
     ```
-    (Windows: `python -m http.server 8000` or `py -m http.server 8000`.) Then open http://localhost:8000. Stop with `Ctrl + C`.
+    (Windows: `python scripts/serve.py` or `py scripts/serve.py`.) Then open http://localhost:8000. Stop with `Ctrl + C`.
   - Phone check on your laptop: Chrome > right-click > Inspect > phone icon > pick an iPhone.
   - Why: you see changes before anyone else does. Double-clicking `index.html` also works, but the local server behaves like the real host.
 
@@ -312,7 +312,8 @@ LinkedIn doesn't run JavaScript, so project.html?p=<slug> links show the generic
 
 ## 9. Launch checklist
 
-- [ ] `showDrafts: false` in `data/site.js`. Only live projects show. (At launch you may have zero live projects: then the home page shows "On deck" cards. That's fine for a soft launch, but launch loud once Kaizen ships.)
+- [ ] Run `python3 scripts/check.py --launch` and fix everything it lists.
+- [ ] `showDrafts` is `"local"` (or `false`) in `data/site.js`. Visitors see only live projects. (At launch you may have zero live projects: then the home page shows "On deck" cards. That's fine for a soft launch, but launch loud once Kaizen ships.)
 - [ ] **Phone test:** open the live site on your own phone, iPhone and Android if you can borrow one. Tap every button. Download the resume.
 - [ ] **30-second test:** hand your phone to a friend for 30 seconds, then ask "what does this person do?" If they can't say "business analyst who builds AI stuff", fix the hero line.
 - [ ] **Broken links:** ask Claude Code: "Check every link on the live site and list any that are broken or still placeholders."

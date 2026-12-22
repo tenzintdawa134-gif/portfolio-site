@@ -19,14 +19,18 @@ Land an AI-focused Business Analyst role. A recruiter skimming on a phone should
 - Don't touch `.claude/settings.json` permissions without asking me.
 
 ## How this codebase works
-- `data/site.js` sets `window.SITE`: name, links, email, and switches (`showDrafts`, `showPlanned`).
+- `data/site.js` sets `window.SITE`: name, links, email, and switches (`showDrafts`, `showPlanned`). `showDrafts: "local"` means drafts show on Billy's computer and never on the live site.
 - `data/projects.js` sets `window.PROJECTS`: one entry per project.
-  - `status`: `live` (always shown), `draft` (shown only if `SITE.showDrafts`), `planned` (unlinked "on deck" card, no page).
+  - `status`: `live` (always shown), `draft` (shown only as `SITE.showDrafts` allows), `planned` (unlinked "on deck" card, no page).
   - Empty or null fields render as visible orange TODO boxes.
 - `assets/js/site.js` injects header and footer into `#site-header` / `#site-footer`, fills `[data-link]` and `[data-text]`, and renders cards into `[data-cards="featured|built|planned"]`.
 - `assets/js/project.js` renders `project.html?p=<slug>` in this fixed 8-part order:
   1. title + pitch, 2. results, 3. demo video, 4. problem, 5. what I built, 6. process, 7. learned + next, 8. links.
 - Every page loads, in order: `data/site.js`, `data/projects.js`, `assets/js/site.js` (plus `assets/js/project.js` on project.html).
+- Placeholder contact links (`YOUR-HANDLE`, `example.com`) are hidden from visitors by `site.js` until real ones go in.
+- Add `?view=public` to any local address to see the page exactly as visitors will.
+- Text in orange uses `--accent-text`. `--accent` is for fills and big shapes only (too light for small text).
+- `_redirects` keeps planning files off the live site, and `_headers` sets browser safety headers. Add any new private-ish file or folder to `_redirects`.
 - All paths are relative. Data files are `.js` (not `.json`) so pages work when opened straight from disk.
 - Social preview image: `assets/img/og-image.png` (1200 x 627).
 
@@ -38,9 +42,12 @@ Land an AI-focused Business Analyst role. A recruiter skimming on a phone should
 - The repo is public: never add secrets, API keys, salary figures, or private personal info.
 
 ## Workflow
-- Preview: run `python3 -m http.server 8000` in the background (Windows: `python` or `py`), then open http://localhost:8000. Never run it in the foreground; it never exits.
-- Visual checks: if Chrome is connected (`claude --chrome`), open pages yourself and read the console. If not, say so and give me a short checklist to check by eye.
-- Before committing: open each changed page, check for console errors, check 375px and desktop widths.
+- Preview: run `python3 scripts/serve.py` in the background (Windows: `python` or `py`), then open http://localhost:8000. Never run it in the foreground; it never exits. It never serves an old cached copy.
+- Check: run `python3 scripts/check.py` after every change. It finds private info, em dashes, dead links, and project data mistakes. Before sharing the site, run it with `--launch`.
+- Once per computer: `git config core.hooksPath scripts/hooks`. The check then runs before every commit. If it blocks a commit, fix the cause. Never skip it with `--no-verify`.
+- Private info that reaches GitHub stays in the history even after the line is deleted. If it happens, tell Billy at once, make the repo private, then clean the history.
+- Visual checks: if a browser is available (the desktop app's built-in one, or Chrome via `claude --chrome`), open pages yourself and read the console. If not, say so and give me a short checklist to check by eye.
+- Before committing: open each changed page, check for console errors, check 375px and 1280px widths, and look at `?view=public` too.
 - Commit small, one change per commit, plain-English messages (e.g. "Add Kaizen demo video").
 - Always show me `git status` and the commit message, and ask before `git push`. Pushing to `main` deploys the live site.
 - For risky or experimental changes, use a branch: the host gives each branch a preview link.

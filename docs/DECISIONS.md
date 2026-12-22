@@ -11,7 +11,7 @@ Everything decided while planning the portfolio site (claude.ai chat, Dec 2, 202
 
 ## Content rules
 - **No made-up numbers, ever.** Empty results render as orange TODO boxes. Empty beats fake.
-- **Project status system:** `live` (always shown), `draft` (shown only while `showDrafts: true`), `planned` (small unlinked "On deck" card). This resolves the conflict between "never show half-built pages" and "show MCP and Kaizen placeholders now": set `showDrafts: false` before sharing the site.
+- **Project status system:** `live` (always shown), `draft` (shown only as `showDrafts` allows), `planned` (small unlinked "On deck" card). This resolves the conflict between "never show half-built pages" and "show MCP and Kaizen placeholders now": `showDrafts: "local"` shows drafts on Billy's computer only, so going live can't expose them by accident (changed Dec 22, 2026; before that it was a manual switch).
 - **Featured order:** MCP AI Business Tool, Kaizen, Data Science Projects, Concert Ticket Alerts. Reorder by strength once results come in.
 - **Copy voice:** punchy, personality-forward, no em dashes, no credential-stacking.
 - **Hero line:** "I find the business problem, then build the AI that fixes it."
@@ -33,6 +33,12 @@ Everything decided while planning the portfolio site (claude.ai chat, Dec 2, 202
 - **Contact:** `mailto:` link for now. Formspree (free up to 50 submissions/month) if a form is ever needed.
 - **Videos:** YouTube unlisted, embedded via `youtube-nocookie.com/embed/ID`.
 - **Total site cost:** about $11/yr, plus the Claude plan.
+
+## Quality and safety (Dec 22, 2026)
+- **A check runs before every commit** (`scripts/check.py` through `scripts/hooks/pre-commit`) and again on GitHub. Why: the repo is public and history is permanent, so mistakes need catching before they are saved.
+- **Planning files stay off the live site** through `_redirects`. They are still readable in the public GitHub repo.
+- **Fake contact links are hidden from visitors** until real ones are in `data/site.js`.
+- **Small orange text uses a darker orange** (`--accent-text`). The bright orange was too faint to read at small sizes.
 
 ## Known limitation
 - Project pages are rendered by JavaScript, and LinkedIn does not run JavaScript, so a shared project link shows the generic site card. Fix in Phase F (a small per-project HTML file with its own meta tags) once the first project is live.

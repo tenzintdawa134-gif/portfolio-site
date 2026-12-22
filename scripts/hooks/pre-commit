@@ -1,0 +1,3 @@
+#!/bin/sh
+# Runs before every commit and stops it if something private or broken is staged.
+exec python3 scripts/check.py --staged
