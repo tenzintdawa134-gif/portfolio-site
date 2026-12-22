@@ -12,6 +12,19 @@
   var SITE = window.SITE || {};
   var PROJECTS = window.PROJECTS || [];
 
+  // ---------- local preview vs. live site ----------
+
+  // True on your own computer (or your phone on the same wifi), false on the live site.
+  function isLocal() {
+    var host = window.location.hostname;
+    if (new URLSearchParams(window.location.search).get("view") === "public") return false;
+    return window.location.protocol === "file:" ||
+      /^(localhost|127\.0\.0\.1|\[::1\]|10\.[\d.]+|192\.168\.[\d.]+|.+\.local)$/.test(host);
+  }
+
+  var LOCAL = isLocal();
+  var SHOW_DRAFTS = SITE.showDrafts === "local" ? LOCAL : SITE.showDrafts === true;
+
   // ---------- helpers ----------
 
   function esc(value) {
@@ -29,7 +42,7 @@
 
   function isVisible(p) {
     if (p.status === "live") return true;
-    if (p.status === "draft") return !!SITE.showDrafts;
+    if (p.status === "draft") return SHOW_DRAFTS;
     if (p.status === "planned") return !!SITE.showPlanned;
     return false;
   }
@@ -41,7 +54,7 @@
   }
 
   function hasPage(p) {
-    return p.status === "live" || (p.status === "draft" && SITE.showDrafts);
+    return p.status === "live" || (p.status === "draft" && SHOW_DRAFTS);
   }
 
   function projectUrl(p) {
@@ -51,6 +64,11 @@
   function linkFor(key) {
     if (key === "email") return "mailto:" + (SITE.email || "");
     return (SITE.links && SITE.links[key]) || "#";
+  }
+
+  // Placeholder contact links stay visible while you build but never reach visitors.
+  function isHiddenLink(key) {
+    return !LOCAL && /YOUR-HANDLE|@example\.com|^mailto:$|^#$/.test(linkFor(key));
   }
 
   // ---------- project cards ----------
@@ -118,6 +136,7 @@
       return '<a href="' + href + '"' + current + ">" + label + "</a>";
     }
     el.outerHTML =
+      '<a class="skip-link" href="' + esc(window.location.href.split("#")[0]) + '#main">Skip to content</a>' +
       '<header class="site-header"><div class="wrap header-inner">' +
         '<a class="logo" href="index.html" aria-label="' + esc(SITE.name) + ', home">' +
           '<span class="logo-mark">TD</span><span class="logo-name">' + esc(SITE.name) + "</span></a>" +
@@ -132,14 +151,24 @@
   function renderFooter() {
     var el = document.getElementById("site-footer");
     if (!el) return;
+
+    function item(key, label, attrs) {
+      if (isHiddenLink(key)) return "";
+      return '<li><a href="' + esc(linkFor(key)) + '"' + attrs + ">" + label + "</a></li>";
+    }
+    var talk = isHiddenLink("email")
+      ? "Let's talk."
+      : '<a href="' + esc(linkFor("email")) + '">Let\'s talk.</a>';
+    var newTab = ' target="_blank" rel="noopener"';
+
     el.outerHTML =
       '<footer class="site-footer"><div class="wrap footer-inner">' +
-        '<p class="footer-big">Got a messy business problem?<br><a href="' + esc(linkFor("email")) + '">Let\'s talk.</a></p>' +
+        '<p class="footer-big">Got a messy business problem?<br>' + talk + "</p>" +
         '<ul class="footer-links">' +
-          '<li><a href="' + esc(linkFor("email")) + '">Email</a></li>' +
-          '<li><a href="' + esc(linkFor("linkedin")) + '" target="_blank" rel="noopener">LinkedIn</a></li>' +
-          '<li><a href="' + esc(linkFor("github")) + '" target="_blank" rel="noopener">GitHub</a></li>' +
-          '<li><a href="' + esc(linkFor("resume")) + '" download>Resume</a></li>' +
+          item("email", "Email", "") +
+          item("linkedin", "LinkedIn", newTab) +
+          item("github", "GitHub", newTab) +
+          item("resume", "Resume", " download") +
         "</ul>" +
         '<p class="footer-small">&copy; ' + new Date().getFullYear() + " " + esc(SITE.name) +
         ". Built by hand, with a lot of help from Claude Code.</p>" +
@@ -150,7 +179,9 @@
 
   function fillLinksAndText() {
     Array.prototype.forEach.call(document.querySelectorAll("[data-link]"), function (a) {
-      a.setAttribute("href", linkFor(a.getAttribute("data-link")));
+      var key = a.getAttribute("data-link");
+      if (isHiddenLink(key)) { a.remove(); return; }
+      a.setAttribute("href", linkFor(key));
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-text]"), function (node) {
       var key = node.getAttribute("data-text");

@@ -5,7 +5,7 @@
 
   status:
     "live"    = finished, has a demo or write-up, always shown
-    "draft"   = in progress, only shown when SITE.showDrafts is true
+    "draft"   = in progress, only shown as SITE.showDrafts allows (data/site.js)
     "planned" = on deck, shown as a small unlinked card (no page)
 
   Any field left as null or "" shows up as a visible TODO box on the page,
@@ -34,7 +34,7 @@ window.PROJECTS = [
       { value: null, label: "faster per booking", todo: "Time per completed booking, MCP vs. browsing." }
     ],
 
-    // 3. Demo video: paste an embed URL (YouTube: https://www.youtube.com/embed/ID, Loom: https://www.loom.com/embed/ID)
+    // 3. Demo video: paste an embed URL (YouTube: https://www.youtube-nocookie.com/embed/ID, Loom: https://www.loom.com/embed/ID)
     demo: { embed: "", todo: "Record a 2-minute demo: an AI assistant booking an appointment through the tool." },
 
     // 4. The problem: who has it and why it matters, 2 or 3 sentences.

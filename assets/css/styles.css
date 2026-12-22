@@ -10,11 +10,12 @@
   --card: #fffdf8;
   --ink: #141414;
   --ink-2: #45443f;
-  --muted: #77736a;
-  --accent: #ff5b24;
+  --muted: #66625a;
+  --accent: #ff5b24;       /* fills and big shapes */
+  --accent-text: #b83c00;  /* same orange, dark enough to read as small text */
   --accent-soft: #ffe1d4;
   --mark: #ffd84d;
-  --live: #1f9d55;
+  --live: #177a42;
 
   --border: 2px solid var(--ink);
   --shadow: 4px 4px 0 var(--ink);
@@ -67,7 +68,26 @@ p { margin: 0 0 1em; }
 
 a { color: inherit; }
 
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; border-radius: 4px; }
+
+/* Keyboard users can jump past the menu. Invisible until focused. */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 20;
+  padding: 10px 14px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 8px;
+}
+.skip-link:focus { top: 10px; }
+
+/* Clicking "Skip to content" shouldn't hide content under the sticky header. */
+main { scroll-margin-top: 70px; }
+main:focus { outline: none; }
+
+.site-footer :focus-visible, .path-band :focus-visible { outline-color: var(--accent); }
 
 .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
 
@@ -254,7 +274,7 @@ mark {
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 700;
   padding-top: 3px;
 }
@@ -314,7 +334,8 @@ main:has(> .band:last-child) + .site-footer { margin-top: 0; }
 .hero-sub { font-size: 1.15rem; color: var(--ink-2); max-width: 46ch; margin-bottom: 28px; }
 
 .cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.cta-row .btn--primary { grid-column: 1 / -1; }
+.cta-row .btn--primary,
+.cta-row .btn:last-child:nth-child(even) { grid-column: 1 / -1; } /* no lonely half-width button on phones */
 
 /* ---------- section heads ---------- */
 
@@ -355,7 +376,7 @@ a.card:hover { transform: translate(-3px, -3px); box-shadow: var(--shadow-lg); }
 
 .card-num { font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted); }
 
-.card-cta { margin-top: 16px; font-weight: 700; color: var(--accent); }
+.card-cta { margin-top: 16px; font-weight: 700; color: var(--accent-text); }
 .card-cta span { display: inline-block; transition: transform 0.15s ease; }
 a.card:hover .card-cta span { transform: translateX(4px); }
 
@@ -438,7 +459,7 @@ a.card:hover .card-cta span { transform: translateX(4px); }
 }
 .blend-item h3 { margin-bottom: 4px; }
 .blend-item p { margin: 0; color: var(--ink-2); }
-.blend-item .eyebrow { color: var(--accent); }
+.blend-item .eyebrow { color: var(--accent-text); }
 
 .offclock {
   margin-top: 32px;
@@ -496,7 +517,7 @@ a.card:hover .card-cta span { transform: translateX(4px); }
   font-size: 1.5rem;
   margin-bottom: 18px;
 }
-.ps-num { font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); font-weight: 700; }
+.ps-num { font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-text); font-weight: 700; }
 
 .ps-body { max-width: 760px; }
 .ps-body > p { font-size: 1.08rem; }
@@ -517,7 +538,7 @@ a.card:hover .card-cta span { transform: translateX(4px); }
 .stat-hint { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
 
 .stat--todo { border-style: dashed; background: transparent; }
-.stat--todo .stat-value { color: var(--accent); font-size: 1.6rem; font-family: var(--font-mono); }
+.stat--todo .stat-value { color: var(--accent-text); font-size: 1.6rem; font-family: var(--font-mono); }
 
 .video {
   position: relative;

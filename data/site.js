@@ -13,6 +13,7 @@ window.SITE = {
   currently: "Currently: building Kaizen and getting good at Claude Code",
 
   // TODO: replace these placeholder links with your real ones.
+  // Until you do, the live site hides those buttons instead of sending people to a dead end.
   email: "your.email@example.com",
   links: {
     linkedin: "https://www.linkedin.com/in/YOUR-HANDLE",
@@ -21,9 +22,12 @@ window.SITE = {
   },
 
   // SWITCHES
-  // showDrafts: true while you build. Set to false before you share the site,
-  // so draft project pages and cards disappear (rule: never show half-built pages).
-  showDrafts: true,
+  // showDrafts:
+  //   "local" = you see drafts on your own computer, visitors to the live site never do (safe default)
+  //   true    = drafts show everywhere, including the live site
+  //   false   = drafts are hidden everywhere
+  // To see a page the way visitors will, add ?view=public to its local address.
+  showDrafts: "local",
 
   // showPlanned: shows "on deck" projects as small unlinked cards.
   showPlanned: true

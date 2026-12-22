@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <!-- A bad link like /old/page shows this file, so load styles from the site root, not from /old/. -->
+  <script>if (location.protocol !== "file:") document.write('<base href="/">');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found · Tenzin Dawa</title>
   <meta name="robots" content="noindex">
@@ -15,7 +17,7 @@
 <body data-page="">
   <div id="site-header"></div>
 
-  <main>
+  <main id="main" tabindex="-1">
     <section class="wrap section notfound">
       <p class="eyebrow">404</p>
       <h1>This page went doomscrolling. <mark>-10 XP.</mark></h1>
