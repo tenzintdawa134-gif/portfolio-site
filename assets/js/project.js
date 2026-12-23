@@ -41,8 +41,10 @@
     return '<div class="todo"><span class="todo-label">TODO</span><p>' + esc(text || "Fill this in.") + "</p></div>";
   }
 
+  // Text can be one string, or a list of strings for several paragraphs.
   function textOrTodo(text, todoText) {
-    return text ? "<p>" + esc(text) + "</p>" : todo(todoText);
+    if (!text || !text.length) return todo(todoText);
+    return [].concat(text).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("");
   }
 
   function section(num, id, label, inner) {
@@ -69,6 +71,7 @@
         "<h1>" + esc(project.title) + "</h1>" +
         '<p class="lede">' + esc(project.pitch) + "</p>" +
         S.tagsHTML(project.proves) +
+        (project.dataNote ? '<p class="data-note"><strong>Where it stands:</strong> ' + esc(project.dataNote) + "</p>" : "") +
       "</header>"
     );
   }
@@ -84,6 +87,8 @@
           '<span class="stat-value">' + (hasValue ? esc(r.value) : "TODO") + "</span>" +
           '<span class="stat-label">' + esc(r.label) + "</span>" +
           (hasValue ? "" : '<span class="stat-hint">' + esc(r.todo || "Add the real number.") + "</span>") +
+          (hasValue && r.note ? '<span class="stat-hint">' + esc(r.note) + "</span>" : "") +
+          (hasValue ? S.dataChip(r.data) : "") +
         "</div>"
       );
     }).join("");
@@ -93,6 +98,13 @@
   // 3. Demo video
   function partDemo() {
     var demo = project.demo || {};
+    if (demo.video) {
+      return section(3, "demo", "See it work",
+        '<figure class="clip' + (demo.portrait ? " clip--portrait" : "") + '">' +
+          '<video controls muted playsinline preload="none" poster="' + esc(demo.poster) +
+          '" aria-label="' + esc(demo.alt) + '"><source src="' + esc(demo.video) + '" type="video/mp4"></video>' +
+          (demo.caption ? "<figcaption>" + esc(demo.caption) + "</figcaption>" : "") + "</figure>");
+    }
     var inner = demo.embed
       ? '<div class="video"><iframe src="' + esc(demo.embed) + '" title="' + esc(project.title) +
         ' demo" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>'
@@ -119,7 +131,7 @@
 
     if (b.screenshots && b.screenshots.length) {
       html += '<div class="shots">' + b.screenshots.map(function (s) {
-        return '<figure><img src="' + esc(s.src) + '" alt="' + esc(s.alt || "") + '" loading="lazy">' +
+        return '<figure' + (s.portrait ? ' class="shot--portrait"' : "") + '><img src="' + esc(s.src) + '" alt="' + esc(s.alt || "") + '" loading="lazy">' +
           (s.caption ? "<figcaption>" + esc(s.caption) + "</figcaption>" : "") + "</figure>";
       }).join("") + "</div>";
     } else {
@@ -150,7 +162,8 @@
 
   // 8. Links
   function partLinks() {
-    var links = project.links || [];
+    // Visitors never see an empty link. Drafts show them as TODO so you know what's missing.
+    var links = (project.links || []).filter(function (l) { return l.url || project.status === "draft"; });
     var html = '<div class="link-row">' + links.map(function (l) {
       if (l.url) {
         return '<a class="btn" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) +
@@ -158,6 +171,10 @@
       }
       return '<span class="btn btn--todo" aria-disabled="true">' + esc(l.label) + " (TODO)</span>";
     }).join("") + "</div>";
+    if (project.linksNote) html = "<p>" + esc(project.linksNote) + "</p>" + html;
+    if (S.skillsFor(project).length) {
+      html += '<p class="proof-link"><a class="link-arrow" href="skills.html">Every skill in this project, with its proof &rarr;</a></p>';
+    }
     return section(8, "links", "Links", html);
   }
 

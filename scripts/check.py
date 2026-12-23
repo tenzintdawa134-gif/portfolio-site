@@ -143,7 +143,8 @@ def gaps(p):
     results = p.get("results") or []
     if not 1 <= len(results) <= 3 or any(r.get("value") in (None, "") for r in results):
         out.append("1 to 3 real results")
-    if not (p.get("demo") or {}).get("embed"):
+    demo = p.get("demo") or {}
+    if not (demo.get("embed") or demo.get("video")):
         out.append("demo video")
     for key in ("problem", "learned", "next"):
         if not p.get(key):
@@ -154,8 +155,8 @@ def gaps(p):
         out.append("screenshots")
     if not p.get("process") or any(not s.get("body") for s in p["process"]):
         out.append("process")
-    if not p.get("links") or any(not l.get("url") for l in p["links"]):
-        out.append("links")
+    if not any(l.get("url") for l in p.get("links") or []) and not p.get("linksNote"):
+        out.append("a link, or a linksNote saying why there isn't one")
     return out
 
 
@@ -178,7 +179,17 @@ def check_projects(projects):
                 fails.append(f"{slug}: missing {field}")
         if p.get("status") == "live" and gaps(p):
             fails.append(f"{slug} is live but still needs: " + ", ".join(gaps(p)))
-        embed = (p.get("demo") or {}).get("embed")
+        for r in p.get("results") or []:
+            if r.get("value") not in (None, "") and r.get("data") not in ("real", "mock", "simulated"):
+                fails.append(f"{slug}: result '{r['value']}' must say data: real, mock or simulated")
+        demo = p.get("demo") or {}
+        if demo.get("video"):
+            for key in ("video", "poster"):
+                if not demo.get(key) or not (ROOT / demo[key]).is_file():
+                    fails.append(f"{slug}: demo.{key} file not found")
+            if not demo.get("alt"):
+                fails.append(f"{slug}: the demo video needs alt text")
+        embed = demo.get("embed")
         if embed and not re.match(
                 r"https://(?:www\.youtube-nocookie\.com|www\.loom\.com)/embed/", embed):
             fails.append(f"{slug}: demo.embed must be a youtube-nocookie or loom embed link")

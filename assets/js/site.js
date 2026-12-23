@@ -82,7 +82,27 @@
 
   function statusPill(p) {
     var label = { live: "Shipped", draft: "Draft", planned: "On deck" }[p.status] || p.status;
-    return '<span class="pill pill--' + esc(p.status) + '">' + esc(label) + "</span>";
+    var kind = p.status;
+    // "Shipped" means people can use it. Until then, a live page says what it really is.
+    if (p.status === "live" && p.stage) { label = p.stage; kind = "stage"; }
+    return '<span class="pill pill--' + esc(kind) + '">' + esc(label) + "</span>";
+  }
+
+  // Every number says where it came from: real, mock (made-up data) or simulated.
+  function dataChip(kind) {
+    var label = { real: "Real", mock: "Made-up data", simulated: "Simulated" }[kind];
+    return label ? '<span class="chip chip--' + kind + '">' + label + "</span>" : "";
+  }
+
+  // The first result doubles as the headline number on the card.
+  function cardStat(p) {
+    var r = (p.results || [])[0];
+    if (!hasPage(p) || !r || !r.value) return "";
+    return '<p class="card-stat"><strong>' + esc(r.value) + "</strong> <span>" + esc(r.label) + "</span>" + dataChip(r.data) + "</p>";
+  }
+
+  function skillsFor(p) {
+    return (window.SKILLS && window.SKILLS[p.slug]) || [];
   }
 
   function cardHTML(p, index) {
@@ -92,6 +112,7 @@
     var body =
       "<h3>" + esc(p.title) + "</h3>" +
       '<p class="card-pitch">' + esc(p.pitch) + "</p>" +
+      cardStat(p) +
       tagsHTML(p.proves);
 
     if (hasPage(p)) {
@@ -108,7 +129,9 @@
       var mode = el.getAttribute("data-cards");
       var list = visibleProjects();
       if (mode === "featured") {
-        list = list.filter(function (p) { return p.featured; }).slice(0, 4);
+        // Projects you can open come first. On deck cards only fill the gaps.
+        list = list.filter(function (p) { return p.featured; });
+        list = list.filter(hasPage).concat(list.filter(function (p) { return !hasPage(p); })).slice(0, 4);
       } else if (mode === "built") {
         list = list.filter(function (p) { return p.status !== "planned"; });
       } else if (mode === "planned") {
@@ -142,6 +165,7 @@
           '<span class="logo-mark">TD</span><span class="logo-name">' + esc(SITE.name) + "</span></a>" +
         '<nav class="site-nav" aria-label="Main">' +
           nav("projects.html", "Projects", "projects") +
+          (visibleProjects().some(hasPage) ? nav("skills.html", "Skills", "skills") : "") +
           nav("about.html", "About", "about") +
           nav("resume.html", "Resume", "resume") +
         "</nav>" +
@@ -201,6 +225,9 @@
     pad: pad,
     visibleProjects: visibleProjects,
     hasPage: hasPage,
+    projectUrl: projectUrl,
+    dataChip: dataChip,
+    skillsFor: skillsFor,
     linkFor: linkFor,
     tagsHTML: tagsHTML,
     statusPill: statusPill

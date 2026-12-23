@@ -22,11 +22,14 @@ Land an AI-focused Business Analyst role. A recruiter skimming on a phone should
 - `data/site.js` sets `window.SITE`: name, links, email, and switches (`showDrafts`, `showPlanned`). `showDrafts: "local"` means drafts show on Billy's computer and never on the live site.
 - `data/projects.js` sets `window.PROJECTS`: one entry per project.
   - `status`: `live` (always shown), `draft` (shown only as `SITE.showDrafts` allows), `planned` (unlinked "on deck" card, no page).
-  - Empty or null fields render as visible orange TODO boxes.
+  - Empty or null fields render as visible orange TODO boxes. Empty links are hidden on live pages.
+  - Every result needs `data`: `real`, `mock` or `simulated`. It shows as a label beside the number. Numbers come from that project's own `showcase/metrics.md`.
+  - `stage: "Prototype"` is the badge on a live page until people can really use the project.
+- `data/skills.js` is made by `python3 scripts/sync_skills.py` from the project folders next to this one. Don't edit it by hand. `skills.html` + `assets/js/skills.js` show only tested skills from projects visitors can open.
 - `assets/js/site.js` injects header and footer into `#site-header` / `#site-footer`, fills `[data-link]` and `[data-text]`, and renders cards into `[data-cards="featured|built|planned"]`.
 - `assets/js/project.js` renders `project.html?p=<slug>` in this fixed 8-part order:
   1. title + pitch, 2. results, 3. demo video, 4. problem, 5. what I built, 6. process, 7. learned + next, 8. links.
-- Every page loads, in order: `data/site.js`, `data/projects.js`, `assets/js/site.js` (plus `assets/js/project.js` on project.html).
+- Every page loads, in order: `data/site.js`, `data/projects.js`, `assets/js/site.js` (plus `data/skills.js` and `assets/js/project.js` on project.html, `data/skills.js` and `assets/js/skills.js` on skills.html).
 - Placeholder contact links (`YOUR-HANDLE`, `example.com`) are hidden from visitors by `site.js` until real ones go in.
 - Add `?view=public` to any local address to see the page exactly as visitors will.
 - Text in orange uses `--accent-text`. `--accent` is for fills and big shapes only (too light for small text).

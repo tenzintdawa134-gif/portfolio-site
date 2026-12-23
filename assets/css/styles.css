@@ -401,6 +401,7 @@ a.card:hover .card-cta span { transform: translateX(4px); }
   border: 1.5px solid var(--ink);
 }
 .pill--live { background: var(--live); color: #fff; border-color: var(--live); }
+.pill--stage { background: var(--ink); color: var(--paper); }
 .pill--draft { background: var(--mark); }
 .pill--planned { background: transparent; color: var(--muted); border-color: var(--muted); }
 
@@ -520,7 +521,7 @@ a.card:hover .card-cta span { transform: translateX(4px); }
 .ps-num { font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-text); font-weight: 700; }
 
 .ps-body { max-width: 760px; }
-.ps-body > p { font-size: 1.08rem; }
+.ps-body > p:not(.mini-label) { font-size: 1.08rem; }
 
 .stats { display: grid; gap: 12px; grid-template-columns: 1fr; }
 
@@ -630,6 +631,58 @@ a.card:hover .card-cta span { transform: translateX(4px); }
 .next-title { font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; }
 
 .notfound { min-height: 50vh; }
+
+/* ---------- evidence: data labels, clips, skills ---------- */
+
+.chip {
+  align-self: flex-start;
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.4;
+  padding: 2px 8px;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+}
+.stat .chip { margin-top: 10px; }
+.chip--real { background: var(--live); border-color: var(--live); color: #fff; }
+.chip--mock { background: var(--mark); }
+.chip--simulated { background: var(--accent-soft); }
+
+.card-stat { margin: 4px 0 6px; padding-top: 14px; border-top: 1px solid var(--paper-2); line-height: 1.35; }
+.card-stat strong { font-family: var(--font-display); font-size: 1.7rem; font-weight: 800; margin-right: 4px; }
+.card-stat .chip { display: table; margin-top: 8px; }
+
+.data-note { max-width: 60ch; margin: 20px 0 0; padding-left: 14px; border-left: 4px solid var(--mark); }
+
+.clip { margin: 0; }
+.clip video { display: block; width: 100%; height: auto; border: var(--border); border-radius: var(--radius); background: var(--ink); }
+.clip--portrait video { max-width: 300px; }
+.clip figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 8px; }
+.shots { align-items: start; }
+.shot--portrait img { max-width: min(100%, 300px); }
+.proof-link { margin: 24px 0 0; }
+
+.skill-map { width: 100%; max-width: 760px; border-collapse: collapse; }
+.skill-map th, .skill-map td { padding: 10px 4px; border-bottom: 1px solid var(--paper-2); text-align: center; }
+.skill-map th { font-size: 0.85rem; line-height: 1.25; }
+.skill-map thead th { font-family: var(--font-mono); font-size: 0.7rem; vertical-align: bottom; border-bottom: var(--border); }
+.skill-map tbody th { text-align: left; font-weight: 600; }
+.skill-map .zero { color: var(--muted); }
+
+.skill-group { border: var(--border); border-radius: var(--radius); background: var(--card); margin-bottom: 14px; max-width: 760px; }
+.skill-group summary { cursor: pointer; padding: 16px 18px; font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; }
+.skill-group summary span { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; color: var(--muted); margin-left: 6px; }
+.skill-list { list-style: none; margin: 0; padding: 0 18px 6px; }
+.skill-list li { padding: 14px 0; border-top: 1px solid var(--paper-2); }
+.skill-list strong { display: block; line-height: 1.3; }
+.skill-list p { margin: 4px 0 8px; color: var(--ink-2); font-size: 0.96rem; }
+.skill-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 0.88rem; }
+
+@media (max-width: 420px) {
+  .site-nav { gap: 0; }
+  .site-nav a { font-size: 0.88rem; padding: 8px 7px; }
+}
 
 /* ---------- footer ---------- */
 

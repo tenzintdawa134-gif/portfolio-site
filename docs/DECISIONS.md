@@ -40,6 +40,15 @@ Everything decided while planning the portfolio site (claude.ai chat, Dec 2, 202
 - **Fake contact links are hidden from visitors** until real ones are in `data/site.js`.
 - **Small orange text uses a darker orange** (`--accent-text`). The bright orange was too faint to read at small sizes.
 
+## Case studies (Dec 23, 2026)
+- **Four projects are written up from their own showcase folders:** MCP, Kaizen, Seller, Concert Ticket Alerts. They stay `draft` until Billy has read them and can explain them.
+- **Every number carries a label:** real, made-up data, or simulated. Each page also says where the project stands.
+- **Each page includes what failed.** Why: it shows judgment, and it is what most portfolios leave out.
+- **Badge says "Prototype", not "Shipped",** until people can really use the project.
+- **Home page cards:** projects with a page come first, On deck cards fill any gaps. Data Science Projects steps back until it has one.
+- **Demo clips are small MP4 files in the repo,** made from each project's demo GIF. A narrated YouTube video can replace one through `demo.embed`.
+- **Skills page lists tested skills only.** Built but unmeasured ones stay off it.
+
 ## Known limitation
 - Project pages are rendered by JavaScript, and LinkedIn does not run JavaScript, so a shared project link shows the generic site card. Fix in Phase F (a small per-project HTML file with its own meta tags) once the first project is live.
 
