@@ -27,7 +27,7 @@ window.PROJECTS = [
   {
     slug: "mcp-ai-business-tool",
     order: 1,
-    status: "draft",
+    status: "live",
     stage: "Prototype",
     featured: true,
 
@@ -88,7 +88,7 @@ window.PROJECTS = [
   {
     slug: "kaizen",
     order: 2,
-    status: "draft",
+    status: "live",
     stage: "Prototype",
     featured: true,
 
@@ -141,7 +141,7 @@ window.PROJECTS = [
   {
     slug: "seller-business-plan",
     order: 3,
-    status: "draft",
+    status: "live",
     stage: "Prototype",
     featured: true,
 
@@ -194,7 +194,7 @@ window.PROJECTS = [
   {
     slug: "concert-ticket-alerts",
     order: 4,
-    status: "draft",
+    status: "live",
     stage: "Prototype",
     featured: true,
 

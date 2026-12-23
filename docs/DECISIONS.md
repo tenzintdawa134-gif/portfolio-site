@@ -41,7 +41,7 @@ Everything decided while planning the portfolio site (claude.ai chat, Dec 2, 202
 - **Small orange text uses a darker orange** (`--accent-text`). The bright orange was too faint to read at small sizes.
 
 ## Case studies (Dec 23, 2026)
-- **Four projects are written up from their own showcase folders:** MCP, Kaizen, Seller, Concert Ticket Alerts. They stay `draft` until Billy has read them and can explain them.
+- **Four projects are written up from their own showcase folders:** MCP, Kaizen, Seller, Concert Ticket Alerts. Billy approved publishing them on Dec 23, 2026.
 - **Every number carries a label:** real, made-up data, or simulated. Each page also says where the project stands.
 - **Each page includes what failed.** Why: it shows judgment, and it is what most portfolios leave out.
 - **Badge says "Prototype", not "Shipped",** until people can really use the project.
