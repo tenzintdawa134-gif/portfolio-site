@@ -17,7 +17,7 @@ window.SKILLS = {
       "skill": "Guardrails and red-teaming",
       "category": 7,
       "status": "tested",
-      "proof": "43 of 44 attacks blocked, 1 known gap"
+      "proof": "46 of 47 attacks blocked, 1 known gap"
     },
     {
       "skill": "Evals for an AI product",
@@ -29,13 +29,13 @@ window.SKILLS = {
       "skill": "Message triage and error analysis",
       "category": 2,
       "status": "tested",
-      "proof": "Only 11 of 47 right on new wording, which changed the design"
+      "proof": "The first rules missed 22 of 22 on new wording, which changed the design. Now 2 of 80 missed on wording nobody had read"
     },
     {
       "skill": "Cost routing between models, by rules",
       "category": 6,
       "status": "built",
-      "proof": "Estimate only: router $25.43 against $28.01 per 1,000 chats. No paid run yet"
+      "proof": "Estimate only: router $25.83 against $28.47 per 1,000 chats. No paid run yet"
     },
     {
       "skill": "Tracing and a dashboard with alerts",
@@ -109,19 +109,31 @@ window.SKILLS = {
       "skill": "Full-stack web app (Next.js, TypeScript, Supabase)",
       "category": 1,
       "status": "tested",
-      "proof": "319 web tests pass, and 7 more tap through the demo in a real browser; runs in demo mode without a login"
+      "proof": "374 web tests pass, and 11 more tap through the demo in a real browser; runs in demo mode without a login"
     },
     {
       "skill": "Native iPhone app (SwiftUI, HealthKit, Screen Time)",
       "category": 1,
       "status": "built",
-      "proof": "11 core tests pass and every file fits Apple's libraries; never run on an iPhone yet"
+      "proof": "12 core tests pass and every file fits Apple's libraries; never run on an iPhone yet"
+    },
+    {
+      "skill": "Interface design (own pixel-art set, style guide, accessibility)",
+      "category": 1,
+      "status": "tested",
+      "proof": "About 190 icons and 17 enemies drawn in code; tests check contrast and that no icon is missing. Not tried with real players yet"
+    },
+    {
+      "skill": "Payment safety (refunds, disputes, renewal reminders)",
+      "category": 1,
+      "status": "tested",
+      "proof": "Tests with a pretend Stripe; no real payment has ever been made"
     },
     {
       "skill": "Server-side rules engine shared by app, demo and simulation",
       "category": 1,
       "status": "tested",
-      "proof": "Part of 816 game and database tests"
+      "proof": "Part of 960 game and database tests"
     },
     {
       "skill": "Live leaderboard with WebSockets and Redis",
@@ -187,7 +199,7 @@ window.SKILLS = {
       "skill": "Database security and anti-cheat rules",
       "category": 7,
       "status": "tested",
-      "proof": "330 tests, many of them trying to cheat or read private data"
+      "proof": "400 tests, many of them trying to cheat or read private data"
     },
     {
       "skill": "A/B testing, standard and Bayesian",
@@ -237,7 +249,7 @@ window.SKILLS = {
       "skill": "Alert triage",
       "category": 2,
       "status": "tested",
-      "proof": "0 of 12 sales missed for followed artists. Agreement with my labels: not measured yet"
+      "proof": "94 of 94 sales by followed artists got a reminder in time, against the fake worlds' answer key. Agreement with my labels: not measured yet"
     },
     {
       "skill": "Plain-English rules checked against a schema, no AI",
@@ -329,7 +341,7 @@ window.SKILLS = {
       "skill": "DPO and RLHF training code",
       "category": 4,
       "status": "built",
-      "proof": "Passes a small trial run. No real training or results yet"
+      "proof": "Trained on this Mac and scored on 30 unseen emails: both came out worse than the untrained model (0.68 and 0.65 against 0.79). See reply-tuning.md"
     },
     {
       "skill": "Data pipeline with quality checks and pgvector",
