@@ -2,36 +2,30 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Projects · Tenzin Dawa</title>
-  <meta name="description" content="Projects by Billy (Tenzin Dawa): real business problems, solved with AI, with the numbers to back it up.">
+  <meta name="description" content="Four AI prototypes by Billy (Tenzin Dawa), each with a demo, test results and what failed.">
   <meta name="theme-color" content="#f5f2ea">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
+  <!-- share -->
+  <!-- /share -->
 </head>
 <body data-page="projects">
   <div id="site-header"></div>
 
   <main id="main" tabindex="-1">
     <section class="wrap page-intro">
-      <p class="eyebrow">Projects</p>
-      <h1>Business problems, <mark>solved with AI.</mark></h1>
-      <p class="lede">Every project you can open has a demo and test results. Each number says if the data was real, made up or simulated. Anything unfinished is marked On deck.</p>
+      <h1>Business problems, <mark>tested fixes.</mark></h1>
+      <p class="lede">All four are working prototypes with a demo. None has real customers yet, so each number says if it came from real, made-up or simulated data.</p>
     </section>
 
-    <section class="wrap section" data-hide-if-empty>
-      <div class="cards" data-cards="built"></div>
-    </section>
-
-    <section class="wrap section" data-hide-if-empty>
-      <div class="section-head">
-        <h2>On deck</h2>
-        <span class="muted">Next up in the workshop</span>
-      </div>
-      <div class="cards" data-cards="planned"></div>
+    <section class="wrap section">
+      <h2 class="sr-only">Projects</h2>
+      <ul class="rows" data-projects>
+        <noscript><li>JavaScript is off, so here are plain links: <a href="mcp-ai-business-tool.html">MCP AI Business Tool</a>, <a href="seller-business-plan.html">Seller</a>, <a href="kaizen.html">Kaizen</a>, <a href="concert-ticket-alerts.html">Concert Ticket Alerts</a>.</li></noscript>
+      </ul>
     </section>
   </main>
 

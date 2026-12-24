@@ -2,29 +2,40 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Skills · Tenzin Dawa</title>
-  <meta name="description" content="What Billy (Tenzin Dawa) can do, from A/B tests to AI guardrails, with the test result behind each skill.">
+  <meta name="description" content="What Billy (Tenzin Dawa) can do, from requirements to AI guardrails, with the test result behind each skill.">
   <meta name="theme-color" content="#f5f2ea">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
+  <!-- share -->
+  <!-- /share -->
 </head>
 <body data-page="skills">
   <div id="site-header"></div>
 
   <main id="main" tabindex="-1">
     <section class="wrap page-intro">
-      <p class="eyebrow">Skills</p>
       <h1>Every skill <mark>comes with proof.</mark></h1>
-      <p class="lede">If it wasn't tested, it isn't here. The tests run on made-up or simulated data unless it says otherwise.</p>
+      <p class="lede">The tests ran on made-up or simulated data unless it says otherwise.</p>
+    </section>
+
+    <section class="wrap section">
+      <h2>Business analysis</h2>
+      <ul class="skill-list skill-list--open">
+        <li><h3>Requirements and pass/fail tests</h3><p>One-page docs for <a href="mcp-ai-business-tool-requirements.html">MCP</a>, <a href="seller-business-plan-requirements.html">Seller</a> and <a href="kaizen-requirements.html">Kaizen</a>. Each requirement has a test and a result, including the ones that failed.</p></li>
+        <li><h3>Designing the handoff to a person</h3><p>In <a href="mcp-ai-business-tool.html#results">MCP</a>, complaints and refunds go to the owner. On new wording, 2 of 80 people who needed one were missed.</p></li>
+        <li><h3>Deciding when AI isn't worth it</h3><p>A plain discount rule beat a learning one in <a href="seller-business-plan.html#process">Seller</a>, and a hand-written rule matched reinforcement learning in <a href="kaizen.html#process">Kaizen</a>. Both simulated.</p></li>
+        <li><h3>Experiments</h3><p>An A/B test on 3,000 simulated players in <a href="kaizen.html">Kaizen</a>, with the plan written before the run. Result: no clear winner.</p></li>
+        <li><h3>Finance</h3><p>About two years at BNY Mellon in derivatives and financial analysis. <a href="resume.html">See my resume.</a></p></li>
+      </ul>
     </section>
 
     <!-- Filled in by assets/js/skills.js from data/skills.js -->
-    <section class="wrap section" id="skills-root">
-      <noscript><p>This page needs JavaScript to load the skills.</p></noscript>
+    <section class="wrap section section--tight">
+      <h2>AI, data and software</h2>
+      <div id="skills-root"><noscript><p>This list needs JavaScript. Each project page has the main results.</p></noscript></div>
     </section>
   </main>
 
