@@ -7,7 +7,6 @@
 Exits with 1 if anything fails. It can't judge how a page looks: still open it
 at 375px and 1280px.
 """
-import json
 import pathlib
 import re
 import shutil
@@ -15,6 +14,9 @@ import subprocess
 import sys
 from html.parser import HTMLParser
 from urllib.parse import urlparse
+
+import build
+import check_numbers
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LAUNCH = "--launch" in sys.argv
@@ -49,17 +51,21 @@ def content(name):
 
 
 def load_data():
-    """Read the two data files the way a browser would."""
+    """The data files, plus: are the generated pages and the numbers up to date?"""
     if not shutil.which("node"):
         warns.append("Node isn't installed, so data/*.js was not checked.")
         return None, None
-    js = ("global.window={};require('./data/site.js');require('./data/projects.js');"
-          "console.log(JSON.stringify([window.SITE,window.PROJECTS]))")
-    run = subprocess.run(["node", "-e", js], cwd=ROOT, capture_output=True, encoding="utf-8")
-    if run.returncode:
-        fails.append("data/*.js has a typo and won't load:\n" + run.stderr.strip()[:400])
+    try:
+        site, projects, _, _ = build.load()
+        for name in build.stale():
+            fails.append(f"{name} is out of date. Run: python3 scripts/build.py")
+    except RuntimeError as problem:
+        fails.append(str(problem))
         return None, None
-    return json.loads(run.stdout)
+    wrong, skipped = check_numbers.run()
+    fails.extend(wrong)
+    warns.extend(skipped)
+    return site, projects
 
 
 def scan_text(site):
@@ -113,6 +119,8 @@ def is_file(ref):
 
 def check_pages():
     for path in sorted(ROOT.glob("*.html")):
+        if path.name.startswith("draft-"):
+            continue
         text = path.read_text(encoding="utf-8")
         page = Page()
         page.feed(text)
@@ -130,11 +138,11 @@ def check_pages():
             fails.append(f"{name} has {page.no_alt} image(s) without alt text")
         if len(page.ids) != len(set(page.ids)):
             fails.append(f"{name} uses the same id twice")
-        if name != "project.html" and page.tags.count("h1") != 1:
+        if page.tags.count("h1") != 1:
             fails.append(f"{name} should have exactly one <h1>")
         if LAUNCH and name != "404.html" and not re.search(
                 r'property="og:image"\s+content="https://', text):
-            warns.append(f"{name} has no share image yet (Phase C, needs your domain)")
+            warns.append(f"{name} has no share picture yet. Set url in data/site.js, then run scripts/build.py")
 
 
 def gaps(p):
@@ -172,8 +180,8 @@ def check_projects(projects):
             warns.append(f"two projects share order {p.get('order')}")
         seen_slug.add(slug)
         seen_order.add(p.get("order"))
-        if p.get("status") not in ("live", "draft", "planned"):
-            fails.append(f"{slug}: status must be live, draft or planned")
+        if p.get("status") not in ("live", "draft"):
+            fails.append(f"{slug}: status must be live or draft")
         for field in ("title", "pitch"):
             if not p.get(field):
                 fails.append(f"{slug}: missing {field}")
@@ -213,10 +221,8 @@ def check_launch(site, projects):
     pdf = ROOT / links.get("resume", "missing")
     if not pdf.is_file() or pdf.stat().st_size < 5000:
         fails.append("the resume PDF is still the placeholder")
-    if site.get("showDrafts") is True:
-        fails.append('showDrafts is true, so visitors would see drafts. Use "local"')
     if not any(p.get("status") == "live" for p in projects):
-        warns.append("no project is live yet, so visitors only see On deck cards")
+        warns.append("no project is live yet")
 
 
 def main():
