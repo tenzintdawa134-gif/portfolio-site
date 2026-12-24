@@ -13,6 +13,11 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
+    # Windows can mislabel these file types, so name them here.
+    extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map,
+                      ".html": "text/html", ".css": "text/css", ".js": "text/javascript",
+                      ".svg": "image/svg+xml", ".webp": "image/webp", ".mp4": "video/mp4"}
+
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")
         super().end_headers()

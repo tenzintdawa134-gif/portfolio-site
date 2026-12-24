@@ -42,13 +42,21 @@ Land an AI-focused Business Analyst role. A recruiter skimming on a phone should
 - `START_HERE.md`: setup checklist and the first-session prompt.
 - `BUILD_PLAN.md`: launch plan. Section 8 has the phase prompts (A to F). Follow them in order.
 - `docs/HANDOFF.md`: strategy, project order, what makes a project page stand out. Read it before writing any copy.
+- `docs/TWO_COMPUTERS.md`: Windows setup and how to switch between the Mac and the PC.
 - `docs/templates/`: project write-up and demo script templates.
 - The repo is public: never add secrets, API keys, salary figures, or private personal info.
 
+## Two computers
+- I use a Mac and a Windows PC. Setup and the switching routine: `docs/TWO_COMPUTERS.md`.
+- At the start of a session, run `git pull --ff-only` and read `PROGRESS.md`. If there are uncommitted changes or the pull fails, tell me and never force it.
+- Before I switch, update `PROGRESS.md`, commit, and push when I ask.
+- Everything must work on both computers. Python is `python3` on the Mac and `py` on Windows. No Mac-only tools in scripts, always name the text format (`encoding="utf-8"`), and don't name two files the same except for capital letters.
+
 ## Workflow
-- Preview: run `python3 scripts/serve.py` in the background (Windows: `python` or `py`), then open http://localhost:8000. Never run it in the foreground; it never exits. It never serves an old cached copy.
+- Preview: run `python3 scripts/serve.py` in the background (Windows: `py`), then open http://localhost:8000. Never run it in the foreground; it never exits. It never serves an old cached copy.
 - Check: run `python3 scripts/check.py` after every change. It finds private info, em dashes, dead links, and project data mistakes. Before sharing the site, run it with `--launch`.
 - Once per computer: `git config core.hooksPath scripts/hooks`. The check then runs before every commit. If it blocks a commit, fix the cause. Never skip it with `--no-verify`.
+- Before a push, read the changed files yourself too. The check only knows common patterns, and it missed private info once.
 - Private info that reaches GitHub stays in the history even after the line is deleted. If it happens, tell Billy at once, make the repo private, then clean the history.
 - Visual checks: if a browser is available (the desktop app's built-in one, or Chrome via `claude --chrome`), open pages yourself and read the console. If not, say so and give me a short checklist to check by eye.
 - Before committing: open each changed page, check for console errors, check 375px and 1280px widths, and look at `?view=public` too.

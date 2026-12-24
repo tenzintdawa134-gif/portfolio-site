@@ -55,7 +55,7 @@ def load_data():
         return None, None
     js = ("global.window={};require('./data/site.js');require('./data/projects.js');"
           "console.log(JSON.stringify([window.SITE,window.PROJECTS]))")
-    run = subprocess.run(["node", "-e", js], cwd=ROOT, capture_output=True, text=True)
+    run = subprocess.run(["node", "-e", js], cwd=ROOT, capture_output=True, encoding="utf-8")
     if run.returncode:
         fails.append("data/*.js has a typo and won't load:\n" + run.stderr.strip()[:400])
         return None, None
@@ -220,6 +220,8 @@ def check_launch(site, projects):
 
 
 def main():
+    # Windows can't print every character. Show a "?" instead of crashing.
+    sys.stdout.reconfigure(errors="replace")
     site, projects = load_data()
     scan_text(site)
     check_pages()

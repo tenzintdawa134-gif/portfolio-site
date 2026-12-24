@@ -1,3 +1,10 @@
 #!/bin/sh
 # Runs before every commit and stops it if something private or broken is staged.
-exec python3 scripts/check.py --staged
+# Mac calls Python "python3". Windows usually calls it "python" or "py", so try each.
+for py in python3 python "py -3"; do
+  if $py -c "import sys; sys.exit(sys.version_info < (3, 8))" >/dev/null 2>&1; then
+    exec $py scripts/check.py --staged
+  fi
+done
+echo "Commit stopped: Python 3 wasn't found, so the check couldn't run. See docs/TWO_COMPUTERS.md."
+exit 1

@@ -43,6 +43,8 @@ cd portfolio-site
 python3 scripts/serve.py
 ```
 
+On Windows, type `py` instead of `python3` (setup: `docs/TWO_COMPUTERS.md`).
+
 Then open http://localhost:8000. Stop it with `Ctrl + C`. Add `?view=public` to an address to see that page the way visitors will.
 
 **Check for mistakes** (private info, dead links, em dashes, missing project fields):
