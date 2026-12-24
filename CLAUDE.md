@@ -38,6 +38,7 @@ Land an AI-focused Business Analyst role. A recruiter skimming on a phone should
 - Social preview image: `assets/img/og-image.png` (1200 x 627).
 
 ## Where the context lives
+- `PROGRESS.md`: where things stand and what's next. Read it first, update it at the end of every session.
 - `START_HERE.md`: setup checklist and the first-session prompt.
 - `BUILD_PLAN.md`: launch plan. Section 8 has the phase prompts (A to F). Follow them in order.
 - `docs/HANDOFF.md`: strategy, project order, what makes a project page stand out. Read it before writing any copy.
