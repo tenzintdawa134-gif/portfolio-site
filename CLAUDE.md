@@ -19,17 +19,20 @@ Land an AI-focused Business Analyst role. A recruiter skimming on a phone should
 - Don't touch `.claude/settings.json` permissions without asking me.
 
 ## How this codebase works
-- `data/site.js` sets `window.SITE`: name, links, email, and switches (`showDrafts`, `showPlanned`). `showDrafts: "local"` means drafts show on Billy's computer and never on the live site.
+- `data/site.js` sets `window.SITE`: name, links, email, `myPart` (who did what), and `url` (the live address, which turns on share previews).
 - `data/projects.js` sets `window.PROJECTS`: one entry per project.
-  - `status`: `live` (always shown), `draft` (shown only as `SITE.showDrafts` allows), `planned` (unlinked "on deck" card, no page).
-  - Empty or null fields render as visible orange TODO boxes. Empty links are hidden on live pages.
+  - `status`: `live` (shown to everyone) or `draft` (page is `draft-<slug>.html`, ignored by git, so it never leaves this computer).
+  - Empty or null fields render as visible orange TODO boxes. Empty links are hidden.
   - Every result needs `data`: `real`, `mock` or `simulated`. It shows as a label beside the number. Numbers come from that project's own `showcase/metrics.md`.
   - `stage: "Prototype"` is the badge on a live page until people can really use the project.
-- `data/skills.js` is made by `python3 scripts/sync_skills.py` from the project folders next to this one. Don't edit it by hand. `skills.html` + `assets/js/skills.js` show only tested skills from projects visitors can open.
-- `assets/js/site.js` injects header and footer into `#site-header` / `#site-footer`, fills `[data-link]` and `[data-text]`, and renders cards into `[data-cards="featured|built|planned"]`.
-- `assets/js/project.js` renders `project.html?p=<slug>` in this fixed 8-part order:
-  1. title + pitch, 2. results, 3. demo video, 4. problem, 5. what I built, 6. process, 7. learned + next, 8. links.
-- Every page loads, in order: `data/site.js`, `data/projects.js`, `assets/js/site.js` (plus `data/skills.js` and `assets/js/project.js` on project.html, `data/skills.js` and `assets/js/skills.js` on skills.html).
+- `data/requirements.js` holds the one-page requirements docs. Each requirement has a test, a result and a status.
+- **After any change in `data/`, run `python3 scripts/build.py`.** It writes `<slug>.html` and `<slug>-requirements.html`. Never edit those by hand. The site itself still has no build step: the finished pages are in git.
+- Project pages keep this fixed order: 1. title + pitch, 2. results, 3. demo, 4. problem, 5. what I built, 6. process, 7. learned + next, 8. links.
+- `scripts/check_numbers.py` fails when a number on the site no longer matches the project's `showcase/metrics.md`. `check.py` runs it.
+- `data/skills.js` is made by `python3 scripts/sync_skills.py` from the project folders next to this one. Don't edit it by hand. `skills.html` + `assets/js/skills.js` show only tested skills.
+- `assets/js/site.js` injects header and footer, fills `[data-link]`, and lists projects into `[data-projects]`.
+- "Try to break it" on the home page is a replay of recorded output from the MCP demo. Never write its lines by hand.
+- No inline styles or scripts: the safety settings in `_headers` block them. `serve.py` sends the same settings.
 - Placeholder contact links (`YOUR-HANDLE`, `example.com`) are hidden from visitors by `site.js` until real ones go in.
 - Add `?view=public` to any local address to see the page exactly as visitors will.
 - Text in orange uses `--accent-text`. `--accent` is for fills and big shapes only (too light for small text).
@@ -39,8 +42,10 @@ Land an AI-focused Business Analyst role. A recruiter skimming on a phone should
 
 ## Where the context lives
 - `PROGRESS.md`: where things stand and what's next. Read it first, update it at the end of every session.
-- `START_HERE.md`: setup checklist and the first-session prompt.
-- `BUILD_PLAN.md`: launch plan. Section 8 has the phase prompts (A to F). Follow them in order.
+- `docs/EDITING.md`: how to change the site or add a project.
+- `docs/START_HERE.md`: first setup checklist and the first-session prompt.
+- `docs/BUILD_PLAN.md`: the original launch plan. Partly out of date: `PROGRESS.md` wins.
+- `docs/INTERVIEW_NOTES.md`: resume bullets and interview stories. Private, ignored by git. Never copy it into the repo.
 - `docs/HANDOFF.md`: strategy, project order, what makes a project page stand out. Read it before writing any copy.
 - `docs/TWO_COMPUTERS.md`: Windows setup and how to switch between the Mac and the PC.
 - `docs/templates/`: project write-up and demo script templates.
@@ -55,6 +60,7 @@ Land an AI-focused Business Analyst role. A recruiter skimming on a phone should
 ## Workflow
 - Preview: run `python3 scripts/serve.py` in the background (Windows: `py`), then open http://localhost:8000. Never run it in the foreground; it never exits. It never serves an old cached copy.
 - Check: run `python3 scripts/check.py` after every change. It finds private info, em dashes, dead links, and project data mistakes. Before sharing the site, run it with `--launch`.
+- Browser test: `uv run --no-project --with playwright python scripts/verify_site.py` opens every page at phone and desktop size. Add `--prove` after changing the test itself.
 - Once per computer: `git config core.hooksPath scripts/hooks`. The check then runs before every commit. If it blocks a commit, fix the cause. Never skip it with `--no-verify`.
 - Before a push, read the changed files yourself too. The check only knows common patterns, and it missed private info once.
 - Private info that reaches GitHub stays in the history even after the line is deleted. If it happens, tell Billy at once, make the repo private, then clean the history.

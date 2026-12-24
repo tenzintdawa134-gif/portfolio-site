@@ -1,3 +1,5 @@
+> Kept for history and partly out of date. How the site works now: `EDITING.md`. What is next: `../PROGRESS.md`.
+
 # START HERE
 
 Everything for the portfolio site lives in this one folder: the site, the plan, the rules, the context, and the prompts. Claude Code reads files in this folder; it can't see the claude.ai chat or Project this came from. So if it matters, it's in here.

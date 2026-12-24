@@ -6,7 +6,7 @@ Everything decided while planning the portfolio site (claude.ai chat, Dec 2, 202
 - **Plain HTML, CSS, and vanilla JS. No framework, no build step.** Why: Billy is new to Claude Code; it opens by double-clicking and deploys anywhere as-is. Astro was considered and saved for later (it would give each project a clean URL like `/projects/kaizen`).
 - **One data file for all projects** (`data/projects.js`). Adding a project = adding one entry.
 - **Data files are `.js`, not `.json`,** so pages work when opened straight from disk (browsers block `fetch` on `file://`).
-- **One project template** (`project.html?p=<slug>`) renders the 8-part page from data. Same order every time.
+- **One page per project**, written from data by `scripts/build.py`. Same 8-part order every time. (Changed Dec 24, 2026: it used to be one JavaScript template, `project.html?p=<slug>`.)
 - **Header and footer are injected by `assets/js/site.js`,** so they're edited in one place.
 
 ## Content rules
@@ -49,8 +49,15 @@ Everything decided while planning the portfolio site (claude.ai chat, Dec 2, 202
 - **Demo clips are small MP4 files in the repo,** made from each project's demo GIF. A narrated YouTube video can replace one through `demo.embed`.
 - **Skills page lists tested skills only.** Built but unmeasured ones stay off it.
 
-## Known limitation
-- Project pages are rendered by JavaScript, and LinkedIn does not run JavaScript, so a shared project link shows the generic site card. Fix in Phase F (a small per-project HTML file with its own meta tags) once the first project is live.
+## Rebuild for the job search (Dec 24, 2026, Billy approved all 21 items)
+- **Order: MCP, Seller, Kaizen, Concert.** Closest to an AI business analyst job first.
+- **Projects come right after the headline.** The snapshot card, "Currently" pill, small labels over headings, section numbers and graph paper are gone: they made it look like a template. Orange, the yellow marker and the bold outlines stay.
+- **"On deck" cards are gone,** and with them the `planned` status and the `showDrafts` and `showPlanned` switches. Drafts live in files git ignores.
+- **"Try to break it" is a replay, and says so.** Real recorded output. A live demo would need hosting.
+- **Requirements docs** for MCP, Seller and Kaizen. Each says it was written afterwards from the decision log.
+- **Skills lead with business analysis.** The proof table went, because its first row was mostly zeros.
+- **Fonts live on the site.** JetBrains Mono is gone, and visitors' browsers no longer contact Google.
+- **Interview notes stay private,** in a file git ignores.
 
 ## Verified before handoff
 - All 9 pages: no JS errors, no broken links, no missing files, no horizontal scroll at 320/375/1280px.

@@ -62,7 +62,7 @@ Land an AI-focused Business Analyst role. In 30 seconds on a phone, a recruiter 
 
 ## Where the work happens
 - Repo: portfolio-site (public). Default branch: main. Merging to main deploys the live site.
-- Read CLAUDE.md, START_HERE.md, BUILD_PLAN.md, docs/HANDOFF.md and docs/DECISIONS.md before your first change. BUILD_PLAN.md section 8 has the build phases in order.
+- Read CLAUDE.md, docs/START_HERE.md, docs/BUILD_PLAN.md, docs/HANDOFF.md and docs/DECISIONS.md before your first change. docs/BUILD_PLAN.md section 8 has the build phases in order.
 - One branch and one pull request per thread. Name branches by task (e.g. add-kaizen-page). Plain-English PR titles.
 - Never push to main, force-push, or delete branches. I merge.
 
@@ -94,11 +94,11 @@ Prototype only, mock data, no login, structured so Claude Code can expand it lat
 
 First task: move the site into the repo.
 1. Unzip portfolio-site.zip from the project files. Copy the contents of its portfolio-site/ folder into the root of the portfolio-site repo, replacing the placeholder README. Keep hidden files (.gitignore, .nojekyll, .claude/).
-2. Read CLAUDE.md, START_HERE.md, BUILD_PLAN.md, docs/HANDOFF.md and docs/DECISIONS.md.
-3. Check every page (index, projects, about, resume, 404, project.html?p=kaizen, project.html?p=mcp-ai-business-tool) per the project instructions. Fix real bugs only. Don't change copy or add numbers.
+2. Read CLAUDE.md, docs/START_HERE.md, docs/BUILD_PLAN.md, docs/HANDOFF.md and docs/DECISIONS.md.
+3. Check every page (index, projects, about, resume, 404, kaizen, mcp-ai-business-tool) per the project instructions. Fix real bugs only. Don't change copy or add numbers.
 4. Open one pull request called "Add first version of portfolio site".
 5. Then tell me in 5 plain bullets how the site is put together, and what I need to do for the next phase (going live on Cloudflare Pages).
-Also remember these for the whole project: the build phases are in BUILD_PLAN.md section 8, and docs/DECISIONS.md holds decisions already made.
+Also remember these for the whole project: the build phases are in docs/BUILD_PLAN.md section 8, and docs/DECISIONS.md holds decisions already made.
 ```
 
 - [ ] When the thread finishes: open the PR link, look at **Files changed**, click **Merge pull request** > **Confirm merge**. Your code is now on GitHub.
@@ -169,12 +169,12 @@ Links: live demo [url], GitHub [url], write-up [url]
 ```
 
 ### Phase F: share-ready project links (once your first project is live)
-- [ ] Paste the Phase F prompt from `BUILD_PLAN.md` section 8, but end it with "Open a PR" instead of "push".
+- [ ] Paste the Phase F prompt from `docs/BUILD_PLAN.md` section 8, but end it with "Open a PR" instead of "push".
 
 ---
 
 ## Before launch
-Run the launch checklist in `BUILD_PLAN.md` section 9. The big one: run `python3 scripts/check.py --launch` and fix what it lists. Unfinished pages are already hidden from visitors (`showDrafts: "local"`).
+Run the launch checklist in `docs/BUILD_PLAN.md` section 9. The big one: run `python3 scripts/check.py --launch` and fix what it lists. Unfinished pages are already hidden from visitors (`showDrafts: "local"`).
 
 ## Want to work on your laptop sometimes?
-You still can. Clone the repo (`gh repo clone portfolio-site`), run `claude --chrome` in it, and the local setup in `START_HERE.md` applies. Or ask the project to "run this task on my computer". That needs the Claude desktop app with **Settings > Code > Let your phone and claude.ai start sessions here** turned on.
+You still can. Clone the repo (`gh repo clone portfolio-site`), run `claude --chrome` in it, and the local setup in `docs/START_HERE.md` applies. Or ask the project to "run this task on my computer". That needs the Claude desktop app with **Settings > Code > Let your phone and claude.ai start sessions here** turned on.

@@ -1,3 +1,5 @@
+> Kept for history and partly out of date. How the site works now: `EDITING.md`. What is next: `../PROGRESS.md`.
+
 # Portfolio Site: Build-Out and Launch Plan
 
 Work top to bottom. Tick each box as you go. Every step says **what**, **how**, and **why**.
