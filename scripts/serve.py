@@ -2,7 +2,8 @@
 
 Run:  python3 scripts/serve.py        then open http://localhost:8000
 Differences from "python3 -m http.server": pages never come from an old cached
-copy, bad links show 404.html, and only this computer can connect.
+copy, bad links show 404.html, /kaizen opens kaizen.html, the safety settings in
+_headers are on, and only this computer can connect.
 """
 import functools
 import http.server
@@ -10,6 +11,11 @@ import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+
+# "  Name: value" lines from _headers, the file the live host reads.
+SAFETY = [line.strip().split(": ", 1) for line in (ROOT / "_headers").read_text(encoding="utf-8").splitlines()
+          if line.startswith("  ") and ": " in line]
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -20,7 +26,13 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")
+        for name, value in SAFETY:
+            self.send_header(name, value)
         super().end_headers()
+
+    def translate_path(self, path):
+        found = super().translate_path(path)
+        return found + ".html" if pathlib.Path(found + ".html").is_file() else found
 
     def send_error(self, code, message=None, explain=None):
         if code != 404:

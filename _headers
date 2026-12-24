@@ -1,5 +1,10 @@
-# Cloudflare Pages: basic browser safety settings for every page.
+# Cloudflare Pages: browser safety settings for every page.
+# scripts/serve.py sends the same ones, so a page that breaks them breaks on your computer first.
 /*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com https://www.loom.com; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
