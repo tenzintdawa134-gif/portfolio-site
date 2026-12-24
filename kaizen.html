@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Made by scripts/build.py from the data folder. Change the data, not this file. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kaizen · Tenzin Dawa</title>
+  <meta name="description" content="Level up a character with your friends. Doomscroll and you lose health.">
+  <meta name="theme-color" content="#f5f2ea">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <!-- share -->
+  <!-- /share -->
+</head>
+<body data-page="projects">
+  <div id="site-header"></div>
+
+  <main id="main" tabindex="-1">
+<article class="wrap project">
+<header class="project-hero">
+<a class="back" href="projects.html">All projects</a>
+<h1>Kaizen</h1>
+<p class="lede">Level up a character with your friends. Doomscroll and you lose health.</p>
+<p class="standing"><strong class="pill">Prototype</strong> The app works in demo mode. There are no results from real players yet, so the experiments run on simulated ones.</p>
+<p class="my-part"><strong>My part:</strong> I decide what to build, write the rules, test it, and throw out what doesn&#39;t hold up. Claude Code writes most of the code.</p>
+<ul class="tags" aria-label="Skills"><li>Product ownership</li><li>A/B testing</li><li>Full-stack app</li></ul>
+</header>
+<section class="ps" id="results">
+<h2>Results</h2>
+<div class="ps-body"><ul class="stats"><li class="stat"><p class="stat-main"><strong>1,375</strong> <span>automatic tests in the project</span></p><p class="stat-note">400 of them check the database, many by trying to cheat.</p><span class="chip chip--real">Real</span></li><li class="stat"><p class="stat-main"><strong>36%</strong> <span>of players about to quit get spotted</span></p><p class="stat-note">A simple rule spots 22%. Half of the players it flags don&#39;t quit.</p><span class="chip chip--simulated">Simulated</span></li><li class="stat"><p class="stat-main"><strong>+6.7%</strong> <span>check-ins from smarter notifications</span></p><p class="stat-note">Good timing alone gives +5.6%, so I&#39;d build that first.</p><span class="chip chip--simulated">Simulated</span></li></ul></div>
+</section>
+<section class="ps" id="demo">
+<h2>See it work</h2>
+<div class="ps-body"><figure class="clip clip--portrait"><video controls muted playsinline preload="none" width="300" height="648" poster="assets/img/projects/kaizen/poster.webp" aria-label="Phone recording: logging steps and pages, leveling up, the morning recap, then a dungeon fight"><source src="assets/img/projects/kaizen/demo.mp4" type="video/mp4"></video><figcaption>One day in Kaizen, ending in a dungeon fight. Made-up demo data, 31 seconds, no sound.</figcaption></figure></div>
+</section>
+<section class="ps" id="problem">
+<h2>The problem</h2>
+<div class="ps-body"><p>Social apps are built to keep you scrolling, and good habits have nothing pulling you back. Kaizen makes real life the game: walking, reading and eating well earn XP, and scrolling past your own limits costs health.</p></div>
+</section>
+<section class="ps" id="built">
+<h2>What I built</h2>
+<div class="ps-body"><p>A web app where your day becomes a fight. Finished goals are your hero&#39;s moves, and time over a limit helps the enemy. iPhone Shortcuts report steps and app time. Friends can join in, but your health and screen time stay hidden until you choose to share them.</p><h3>How it works</h3><ol class="flow"><li>Do the habit</li><li>Server scores the day</li><li>Earn XP or lose health</li><li>Night battle</li></ol><div class="shots"><figure class="shot--portrait"><img src="assets/img/projects/kaizen/battle.webp" width="780" height="1688" alt="Pixel-art night battle between a Scholar and the Autoplay Golem" loading="lazy"><figcaption>The day&#39;s habits decide the night&#39;s battle.</figcaption></figure><figure><img src="assets/img/projects/kaizen/notifications.webp" width="1200" height="666" alt="Line chart of extra check-ins: learning gives 6.7 percent, usual hour alone gives 5.6 percent" loading="lazy"><figcaption>Most of the gain is timing, not machine learning. Simulated players.</figcaption></figure></div></div>
+</section>
+<section class="ps" id="process">
+<h2>How I decided</h2>
+<div class="ps-body"><div class="process-item"><h3>Requirement: don&#39;t become one more thing to scroll</h3><p>Battles are decided overnight by the habits you finished. The target is under 5 minutes a day in the app. The tradeoff: less to do inside it, which is the point.</p></div><div class="process-item"><h3>Decision: the server hands out every reward</h3><p>Anything worked out on your phone can be faked. So players can&#39;t change their own XP, and paid extras only change looks. The tradeoff: your XP lands after midnight, not the second you finish.</p></div><div class="process-item"><h3>What broke: a privacy promise</h3><p>A review found that friends could see whether you were over or under your screen time, while the app said it was private. Now it stays hidden until you share it. The fix is built and tested, but not switched on in the real database yet.</p></div><div class="process-item"><h3>What failed: the fancy model</h3><p>I tested reinforcement learning to pick quest difficulty. It kept 54.6% of simulated players for 30 days. A simple hand-written rule kept 55.3%, close enough to be luck. The rule stayed.</p></div><p><a class="link-arrow" href="kaizen-requirements.html">Read the one-page requirements doc</a></p></div>
+</section>
+<section class="ps" id="learned">
+<h2>What I learned</h2>
+<div class="ps-body"><p>Always race the clever version against the simple one. Twice here, simple was as good or nearly as good, and far easier to run.</p><h3>What's next</h3><p>Weeks of real use, starting with me. The number that matters: less time in the limited apps after 30 days than in week one.</p></div>
+</section>
+<section class="ps" id="links">
+<h2>Look closer</h2>
+<div class="ps-body"><p>The code is private for now. Happy to walk you through any part of it.</p><p><a class="link-arrow" href="skills.html">See every skill in this project, with its proof</a></p></div>
+</section>
+<a class="next-project" href="concert-ticket-alerts.html"><span>Next project</span><strong>Concert Ticket Alerts</strong></a>
+</article>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="data/site.js"></script>
+  <script src="data/projects.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

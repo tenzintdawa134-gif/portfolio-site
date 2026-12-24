@@ -1,18 +1,17 @@
 /*
   SITE SETTINGS
-  Your personal info, links, and site-wide switches live here.
-  Every page reads from this file, so change a link once and it updates everywhere.
+  Your personal info and links live here. Every page reads from this file.
+  After a change, run: python3 scripts/build.py
 */
 window.SITE = {
   name: "Tenzin Dawa",
   nickname: "Billy",
-  role: "Business Analyst who builds with AI",
-  location: "New York City",
 
-  // The little status line at the top of the home page. Update it whenever you start something new.
-  currently: "Currently: building Kaizen and getting good at Claude Code",
+  // The site's address once it is live, like "https://tenzindawa.pages.dev". No slash at the end.
+  // It turns on the preview picture when someone shares a link.
+  url: "",
 
-  // TODO: replace these placeholder links with your real ones.
+  // TODO: replace these placeholders with your real ones.
   // Until you do, the live site hides those buttons instead of sending people to a dead end.
   email: "your.email@example.com",
   links: {
@@ -21,14 +20,6 @@ window.SITE = {
     resume: "assets/resume/Tenzin-Dawa-Resume.pdf"
   },
 
-  // SWITCHES
-  // showDrafts:
-  //   "local" = you see drafts on your own computer, visitors to the live site never do (safe default)
-  //   true    = drafts show everywhere, including the live site
-  //   false   = drafts are hidden everywhere
-  // To see a page the way visitors will, add ?view=public to its local address.
-  showDrafts: "local",
-
-  // showPlanned: shows "on deck" projects as small unlinked cards.
-  showPlanned: true
+  // Shown on every project page, so nobody has to guess who did what.
+  myPart: "I decide what to build, write the rules, test it, and throw out what doesn't hold up. Claude Code writes most of the code."
 };

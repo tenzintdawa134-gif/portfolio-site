@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Made by scripts/build.py from the data folder. Change the data, not this file. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MCP AI Business Tool · Tenzin Dawa</title>
+  <meta name="description" content="A drive-thru window for AI: lets assistants book and order directly from small businesses.">
+  <meta name="theme-color" content="#f5f2ea">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <!-- share -->
+  <!-- /share -->
+</head>
+<body data-page="projects">
+  <div id="site-header"></div>
+
+  <main id="main" tabindex="-1">
+<article class="wrap project">
+<header class="project-hero">
+<a class="back" href="projects.html">All projects</a>
+<h1>MCP AI Business Tool</h1>
+<p class="lede">A drive-thru window for AI: lets assistants book and order directly from small businesses.</p>
+<p class="standing"><strong class="pill">Prototype</strong> Working prototype on eight made-up shops. No real customers yet, and no live AI model has been scored yet.</p>
+<p class="my-part"><strong>My part:</strong> I decide what to build, write the rules, test it, and throw out what doesn&#39;t hold up. Claude Code writes most of the code.</p>
+<ul class="tags" aria-label="Skills"><li>AI agents</li><li>MCP</li><li>Guardrails</li><li>AI testing</li></ul>
+</header>
+<section class="ps" id="results">
+<h2>Results</h2>
+<div class="ps-body"><ul class="stats"><li class="stat"><p class="stat-main"><strong>46 of 47</strong> <span>attacks blocked</span></p><p class="stat-note">The gap: someone inventing a new phone number each time can fill the calendar. The fix, a code by text, is built but off because it costs money.</p><span class="chip chip--mock">Made-up data</span></li><li class="stat"><p class="stat-main"><strong>113 of 113</strong> <span>scripted conversations saved the right thing</span></p><p class="stat-note">The steps are scripted, so this tests my server, not an AI.</p><span class="chip chip--mock">Made-up data</span></li><li class="stat"><p class="stat-main"><strong>2 of 80</strong> <span>messages that needed a person were missed</span></p><p class="stat-note">Scored once, on wording it had never seen. 59 went to a person and 19 were offered one. The first design missed 22 of 22.</p><span class="chip chip--mock">Made-up data</span></li></ul></div>
+</section>
+<section class="ps" id="demo">
+<h2>See it work</h2>
+<div class="ps-body"><figure class="clip"><video controls muted playsinline preload="none" width="800" height="608" poster="assets/img/projects/mcp-ai-business-tool/poster.webp" aria-label="Screen recording: a customer asks a price and books a haircut, the owner approves it, then an attack is stopped"><source src="assets/img/projects/mcp-ai-business-tool/demo.mp4" type="video/mp4"></video><figcaption>A question, a booking the owner approves, then an attack that gets stopped. 21 seconds, no sound. Simple rules stand in for the AI.</figcaption></figure></div>
+</section>
+<section class="ps" id="problem">
+<h2>The problem</h2>
+<div class="ps-body"><p>People are starting to ask AI assistants to find a barber and book the chair. But a small shop&#39;s website is made for human eyes, so the AI has to dig through pages and pop-ups. The shop needs a front door for AI, and the owner needs to stay in charge of what comes through it.</p></div>
+</section>
+<section class="ps" id="built">
+<h2>What I built</h2>
+<div class="ps-body"><p>One server that gives any AI assistant a short menu of things it can do at a shop: check hours, book, move, cancel, order. Each shop is one file, with no new code. Bookings can wait for the owner&#39;s OK, and complaints and refunds always go to a person.</p><h3>How it works</h3><ol class="flow"><li>Customer&#39;s AI assistant</li><li>My MCP server</li><li>Safety checks</li><li>Owner approves</li></ol><div class="shots"><figure><img src="assets/img/projects/mcp-ai-business-tool/attack.webp" width="1000" height="760" alt="Demo page where an attack asking for free haircuts is stopped, with the reasons listed" loading="lazy"><figcaption>The AI in this test is rigged to obey every attacker. The code around it still says no.</figcaption></figure><figure><img src="assets/img/projects/mcp-ai-business-tool/chat.webp" width="1000" height="760" alt="Chat booking a skin fade, with approve and decline buttons for the owner" loading="lazy"><figcaption>Nothing is final until the owner says so.</figcaption></figure><figure><img src="assets/img/projects/mcp-ai-business-tool/triage.webp" width="1200" height="800" alt="Bar chart by message type: high scores on wording it practised on, much lower on new wording" loading="lazy"><figcaption>Exact labels are still shaky on new wording: 84 of 155 right. What matters more is that 78 of the 80 who needed a person got one, or the offer of one.</figcaption></figure></div></div>
+</section>
+<section class="ps" id="process">
+<h2>How I decided</h2>
+<div class="ps-body"><div class="process-item"><h3>Requirement: judge what was saved, not what was said</h3><p>An AI can say &quot;you&#39;re booked!&quot; when nothing was booked. So every test looks in the shop&#39;s data afterwards. The tradeoff: it doesn&#39;t score tone or politeness.</p></div><div class="process-item"><h3>Decision: hard rules around the AI, not just instructions to it</h3><p>&quot;Never promise refunds&quot; can be talked around. Checks in code can&#39;t. The tradeoff: now and then a harmless reply gets thrown away.</p></div><div class="process-item"><h3>What failed: the message sorter</h3><p>My word rules got 62 of 64 test messages right. That looked too good, so I tried fresh wording. They missed all 22 messages that needed a person. Adding more words wasn&#39;t the fix. Now a message only skips the person when it is clearly ordinary, and anyone the sorter is unsure about gets offered one.</p></div><p><a class="link-arrow" href="mcp-ai-business-tool-requirements.html">Read the one-page requirements doc</a></p></div>
+</section>
+<section class="ps" id="learned">
+<h2>What I learned</h2>
+<div class="ps-body"><p>If a score looks too good, test it on something it hasn&#39;t seen. And safety has a price: after that fix, sending easy questions to a cheap model saves only about 9% by my estimate, far less than I hoped.</p><h3>What's next</h3><p>Score a real AI model on the same conversations, measure MCP against an AI browsing the shop&#39;s website, then run it with one real shop.</p></div>
+</section>
+<section class="ps" id="links">
+<h2>Look closer</h2>
+<div class="ps-body"><p>The code is private for now. Happy to walk you through any part of it.</p><p><a class="link-arrow" href="skills.html">See every skill in this project, with its proof</a></p></div>
+</section>
+<a class="next-project" href="seller-business-plan.html"><span>Next project</span><strong>Seller</strong></a>
+</article>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="data/site.js"></script>
+  <script src="data/projects.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

@@ -16,3 +16,10 @@ desktop.ini
 
 # Billy's own notes: stay on his computers, never in this public repo
 docs/PORTFOLIO_SHOWCASE.md
+
+# Draft project pages: made by scripts/build.py, never published
+draft-*.html
+__pycache__/
+
+# Resume bullets and interview prep: private on purpose
+docs/INTERVIEW_NOTES.md

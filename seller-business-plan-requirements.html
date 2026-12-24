@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- Made by scripts/build.py from the data folder. Change the data, not this file. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Seller: requirements · Tenzin Dawa</title>
+  <meta name="description" content="What it has to do, how each part was tested, and what I left out.">
+  <meta name="theme-color" content="#f5f2ea">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <!-- share -->
+  <!-- /share -->
+</head>
+<body data-page="projects">
+  <div id="site-header"></div>
+
+  <main id="main" tabindex="-1">
+<article class="wrap project">
+<header class="project-hero">
+<a class="back" href="seller-business-plan.html">Back to Seller</a>
+<h1>Seller: requirements</h1>
+<p class="lede">Let one person sell other people&#39;s furniture and electronics without losing the day to emails, pricing and listings.</p>
+<p class="standing">Written up on December 24, 2026 from the project's decision log and tests. Prototype on made-up sales. No real clients, and nothing gets sent or posted.</p>
+</header>
+<section class="ps"><h2>Who it's for</h2><div class="ps-body"><dl class="users"><div><dt>The client</dt><dd>A fair price for the couch and a clear answer, without strangers messaging them.</dd></div><div><dt>The seller</dt><dd>Drafts that are ready to check. One person does this job, often standing in someone&#39;s living room.</dd></div></dl></div></section>
+<section class="ps"><h2>What it has to do, and does it?</h2><div class="ps-body"><ol class="reqs"><li class="req"><h3>Suggest a price close to what the item sells for.</h3><p class="req-status req-status--met">Met</p><dl><div><dt>Test</dt><dd>Score on the 356 newest made-up sales, which the model hadn&#39;t seen.</dd></div><div><dt>Result</dt><dd>Typical miss of 12.0%, against 37.8% for a plain price list. A simple straight-line model ties it at 11.2%.</dd></div></dl></li><li class="req"><h3>Show how sure the price is.</h3><p class="req-status req-status--met">Met</p><dl><div><dt>Test</dt><dd>Show a range and the reasons, and count how many sales land inside.</dd></div><div><dt>Result</dt><dd>About half land inside. The page says so.</dd></div></dl></li><li class="req"><h3>Sort every email without inventing a policy.</h3><p class="req-status req-status--partly">Partly met</p><dl><div><dt>Test</dt><dd>Label 16 new made-up emails, first try.</dd></div><div><dt>Result</dt><dd>81% right, and all 4 hot leads caught. An earlier round missed 1 of 6.</dd></div></dl></li><li class="req"><h3>Don&#39;t price any neighborhood, brand level or category unfairly.</h3><p class="req-status req-status--met">Met</p><dl><div><dt>Test</dt><dd>Look for a lean in each of 16 groups.</dd></div><div><dt>Result</dt><dd>None flagged. The groups are small, so only a big gap would show.</dd></div></dl></li><li class="req"><h3>Keep bad records away from the price model.</h3><p class="req-status req-status--met">Met</p><dl><div><dt>Test</dt><dd>Feed the pipeline a messy sales file.</dd></div><div><dt>Result</dt><dd>2,449 rows in, 2,370 kept. 49 were repeats and 30 were set aside with a reason.</dd></div></dl></li><li class="req"><h3>List what&#39;s in a photo without help.</h3><p class="req-status req-status--not-met">Not met</p><dl><div><dt>Test</dt><dd>Run it on 60 public photos.</dd></div><div><dt>Result</dt><dd>It got every item right in only 18% of them, so a person checks each list.</dd></div></dl></li><li class="req"><h3>A learning discount schedule must beat 10% off each week.</h3><p class="req-status req-status--not-met">Not met</p><dl><div><dt>Test</dt><dd>Simulate 20 runs of 1,500 items.</dd></div><div><dt>Result</dt><dd>It scored 0.679 against 0.694. The plain rule stayed.</dd></div></dl></li></ol></div></section>
+<section class="ps"><h2>What I left out, and why</h2><div class="ps-body"><ul><li>Replies written by a trained AI. Training made them worse than the written rules, so the rules stayed.</li><li>Posting or sending anything automatically. A person approves every step.</li></ul></div></section>
+<section class="ps"><h2>Still open</h2><div class="ps-body"><ul><li>Do the prices hold up on real sales?</li><li>How many hours a week does it save?</li></ul></div></section>
+</article>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="data/site.js"></script>
+  <script src="data/projects.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

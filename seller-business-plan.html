@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Made by scripts/build.py from the data folder. Change the data, not this file. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Seller · Tenzin Dawa</title>
+  <meta name="description" content="From &quot;can you sell my couch?&quot; to a priced listing, with a person approving every step.">
+  <meta name="theme-color" content="#f5f2ea">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <!-- share -->
+  <!-- /share -->
+</head>
+<body data-page="projects">
+  <div id="site-header"></div>
+
+  <main id="main" tabindex="-1">
+<article class="wrap project">
+<header class="project-hero">
+<a class="back" href="projects.html">All projects</a>
+<h1>Seller</h1>
+<p class="lede">From &quot;can you sell my couch?&quot; to a priced listing, with a person approving every step.</p>
+<p class="standing"><strong class="pill">Prototype</strong> Prototype on made-up sales. No real clients, and nothing gets sent or posted.</p>
+<p class="my-part"><strong>My part:</strong> I decide what to build, write the rules, test it, and throw out what doesn&#39;t hold up. Claude Code writes most of the code.</p>
+<ul class="tags" aria-label="Skills"><li>Pricing model</li><li>Explainable AI</li><li>Human approval</li></ul>
+</header>
+<section class="ps" id="results">
+<h2>Results</h2>
+<div class="ps-body"><ul class="stats"><li class="stat"><p class="stat-main"><strong>12.0%</strong> <span>typical miss on price</span></p><p class="stat-note">A plain price list misses by 37.8%. A simple straight-line model does as well as mine, at 11.2%.</p><span class="chip chip--mock">Made-up data</span></li><li class="stat"><p class="stat-main"><strong>81%</strong> <span>of seller emails labeled right, first try</span></p><p class="stat-note">Only 16 emails, so a small test. It caught all 4 hot leads. An earlier round missed 1 of 6.</p><span class="chip chip--mock">Made-up data</span></li><li class="stat"><p class="stat-main"><strong>0 of 16</strong> <span>groups priced unfairly high or low</span></p><p class="stat-note">Checked by category, brand level and neighborhood. Small groups, so it only catches big gaps.</p><span class="chip chip--mock">Made-up data</span></li></ul></div>
+</section>
+<section class="ps" id="demo">
+<h2>See it work</h2>
+<div class="ps-body"><figure class="clip clip--portrait"><video controls muted playsinline preload="none" width="412" height="888" poster="assets/img/projects/seller-business-plan/poster.webp" aria-label="Recording: describing a used sofa and getting a price range with the reasons behind it"><source src="assets/img/projects/seller-business-plan/demo.mp4" type="video/mp4"></video><figcaption>Describe a sofa, get a price range and the reasons. 15 seconds, no sound.</figcaption></figure></div>
+</section>
+<section class="ps" id="problem">
+<h2>The problem</h2>
+<div class="ps-body"><p>Selling other people&#39;s things for a cut sounds easy. Then come the hours of sorting emails, guessing prices and writing listings. Guess too high and it sits. Guess too low and you owe someone an apology.</p></div>
+</section>
+<section class="ps" id="built">
+<h2>What I built</h2>
+<div class="ps-body"><p>A set of tools that drafts the boring parts. It sorts the email and drafts a reply, finds the items in a photo, suggests a price range with reasons, and writes a listing for each site. A person approves every step.</p><h3>How it works</h3><ol class="flow"><li>Email or photo</li><li>Sort + identify</li><li>Price range + reasons</li><li>Person approves</li></ol><div class="shots"><figure class="shot--portrait"><img src="assets/img/projects/seller-business-plan/estimator.webp" width="686" height="1480" alt="Estimator showing 95 to 121 dollars for a used sofa and what moved the price" loading="lazy"><figcaption>Every price comes with its reasons.</figcaption></figure><figure><img src="assets/img/projects/seller-business-plan/price-error.webp" width="980" height="364" alt="Bar chart of typical miss: PyTorch 12.0 percent, XGBoost 14.4 percent, plain price list 37.8 percent" loading="lazy"><figcaption>Scored on the 356 newest made-up sales, which the model hadn&#39;t seen. Not in this chart: the simple straight-line model, at 11.2%.</figcaption></figure></div></div>
+</section>
+<section class="ps" id="process">
+<h2>How I decided</h2>
+<div class="ps-body"><div class="process-item"><h3>Requirement: show a range, not one magic number</h3><p>One exact price looks surer than the model is. So the page shows a range as wide as its typical miss, and says that only about half of the made-up sales landed inside it.</p></div><div class="process-item"><h3>Decision: written rules before AI for emails</h3><p>Rules are free and never invent a policy. Anything they don&#39;t recognize goes to a person. The tradeoff: some easy emails do too.</p></div><div class="process-item"><h3>What failed: the smart discount schedule</h3><p>I let a model learn when to drop prices. It scored 0.679 against 0.694 for the plain rule of 10% off each week. In simulation it needed about 500 items just to catch up, far more than one person sells in a season. The plain rule stayed.</p></div><p><a class="link-arrow" href="seller-business-plan-requirements.html">Read the one-page requirements doc</a></p></div>
+</section>
+<section class="ps" id="learned">
+<h2>What I learned</h2>
+<div class="ps-body"><p>A good model isn&#39;t the same as a good business decision. If learning costs more items than you&#39;ll ever sell, the simple rule wins. The price model has the same lesson waiting: a straight line ties it, so the fancy one still has to earn its place.</p><h3>What's next</h3><p>Swap the made-up sales for real ones and track what a business cares about: items sold, days to sell, and price against the estimate.</p></div>
+</section>
+<section class="ps" id="links">
+<h2>Look closer</h2>
+<div class="ps-body"><p>The code is private for now. Happy to walk you through any part of it.</p><p><a class="link-arrow" href="skills.html">See every skill in this project, with its proof</a></p></div>
+</section>
+<a class="next-project" href="kaizen.html"><span>Next project</span><strong>Kaizen</strong></a>
+</article>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="data/site.js"></script>
+  <script src="data/projects.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

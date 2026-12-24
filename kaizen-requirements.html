@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- Made by scripts/build.py from the data folder. Change the data, not this file. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kaizen: requirements · Tenzin Dawa</title>
+  <meta name="description" content="What it has to do, how each part was tested, and what I left out.">
+  <meta name="theme-color" content="#f5f2ea">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <!-- share -->
+  <!-- /share -->
+</head>
+<body data-page="projects">
+  <div id="site-header"></div>
+
+  <main id="main" tabindex="-1">
+<article class="wrap project">
+<header class="project-hero">
+<a class="back" href="kaizen.html">Back to Kaizen</a>
+<h1>Kaizen: requirements</h1>
+<p class="lede">Make putting the phone down feel like winning, without becoming one more app to scroll.</p>
+<p class="standing">Written up on December 24, 2026 from the project's decision log and tests. The app works in demo mode. There are no results from real players yet, so the experiments run on simulated ones.</p>
+</header>
+<section class="ps"><h2>Who it's for</h2><div class="ps-body"><dl class="users"><div><dt>The player</dt><dd>Scroll less and keep a few good habits, with something to look forward to.</dd></div><div><dt>Their friends</dt><dd>Play along and compare, without seeing anything private.</dd></div><div><dt>The cheater</dt><dd>Free XP. Usually the same person as the player, at 11 PM.</dd></div></dl></div></section>
+<section class="ps"><h2>What it has to do, and does it?</h2><div class="ps-body"><ol class="reqs"><li class="req"><h3>Nobody can give themselves XP, coins or health.</h3><p class="req-status req-status--met">Met</p><dl><div><dt>Test</dt><dd>Run 400 database tests, many written to cheat or read private data.</dd></div><div><dt>Result</dt><dd>All pass. The server decides every reward.</dd></div></dl></li><li class="req"><h3>A bad day can&#39;t be undone with one tap.</h3><p class="req-status req-status--met">Met</p><dl><div><dt>Test</dt><dd>Raise a screen time limit after going over it.</dd></div><div><dt>Result</dt><dd>It worked once. Now a higher limit starts the next day. Built and tested, not switched on for real yet.</dd></div></dl></li><li class="req"><h3>Health and screen time stay private until shared.</h3><p class="req-status req-status--met">Met</p><dl><div><dt>Test</dt><dd>Ask the database as a friend.</dd></div><div><dt>Result</dt><dd>It gives nothing back. A review had found the first version sharing too much. Built and tested, not switched on for real yet.</dd></div></dl></li><li class="req"><h3>A smart quest picker must beat a simple rule.</h3><p class="req-status req-status--not-met">Not met</p><dl><div><dt>Test</dt><dd>Compare both on 4,000 simulated players for 30 days.</dd></div><div><dt>Result</dt><dd>54.6% kept playing with the best model and 55.3% with the rule. The rule stayed.</dd></div></dl></li><li class="req"><h3>A new player reaches the home screen in 3 taps.</h3><p class="req-status req-status--partly">Partly met</p><dl><div><dt>Test</dt><dd>Walk a scripted new player through it.</dd></div><div><dt>Result</dt><dd>Works without errors. No real new player has tried it.</dd></div></dl></li><li class="req"><h3>Under 5 minutes a day in the app.</h3><p class="req-status req-status--not-measured">Not measured yet</p><dl><div><dt>Test</dt><dd>Time real players.</dd></div><div><dt>Result</dt><dd>Needs real players.</dd></div></dl></li><li class="req"><h3>Less time in the limited apps after 30 days.</h3><p class="req-status req-status--not-measured">Not measured yet</p><dl><div><dt>Test</dt><dd>Compare day 30 with week one.</dd></div><div><dt>Result</dt><dd>Needs real players. This is the number that decides if Kaizen works.</dd></div></dl></li></ol></div></section>
+<section class="ps"><h2>What I left out, and why</h2><div class="ps-body"><ul><li>An AI coach. Nothing in the game needed one, and leaving it out keeps personal data away from AI companies.</li><li>Chat with strangers. Strangers and teenagers in one chat is a risk I didn&#39;t want.</li><li>Selling power. Paid extras only change how you look, and selling is switched off.</li></ul></div></section>
+<section class="ps"><h2>Still open</h2><div class="ps-body"><ul><li>Will people set up the iPhone Shortcuts by hand?</li><li>Does the game still pull after a month?</li></ul></div></section>
+</article>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="data/site.js"></script>
+  <script src="data/projects.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>
