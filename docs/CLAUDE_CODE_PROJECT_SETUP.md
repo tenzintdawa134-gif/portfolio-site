@@ -108,6 +108,8 @@ Also remember these for the whole project: the build phases are in docs/BUILD_PL
 ## Next tasks (paste into the project conversation, one at a time)
 
 ### Phase B: go live on Cloudflare Pages
+Use `GO_LIVE.md` instead. The steps below are old.
+
 Do this part yourself in the browser (Claude can't click in your Cloudflare account):
 - [ ] Sign up at dash.cloudflare.com (free). Turn on 2-factor login.
 - [ ] **Workers & Pages > Create > Pages > Connect to Git** > authorize GitHub > pick `portfolio-site`.

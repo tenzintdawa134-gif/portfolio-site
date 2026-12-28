@@ -141,7 +141,7 @@ Why this stack: one Cloudflare account handles hosting, domain, HTTPS, and analy
 
 **Recommendation: Cloudflare Pages.** Free with no bandwidth worries, a preview link for every branch, one-click analytics, and the domain in the same dashboard. Netlify's credit system is the one most likely to surprise a beginner who pushes a lot.
 
-- [ ] **4.1 Create the Pages project.** **[FREE]**
+- [ ] **4.1 Create the Pages project.** **[FREE]** Use `GO_LIVE.md` for the current clicks. The ones below are old.
   - How: Cloudflare dashboard > **Workers & Pages** > **Create** > **Pages** tab > **Connect to Git** > authorize GitHub > pick `portfolio-site`.
   - Build settings: framework preset **None**, build command **leave empty**, build output directory **/**. Click **Save and Deploy**.
   - Heads-up: Cloudflare has been nudging new projects toward "Workers". If the Create screen opens on Workers, look for the Pages tab or a "Looking to deploy Pages?" link. Both work for a static site, but Pages is the simpler path.
@@ -174,7 +174,7 @@ Why this stack: one Cloudflare account handles hosting, domain, HTTPS, and analy
 
 ## 6. External connections
 
-- [ ] **6.1 Analytics: Cloudflare Web Analytics.** **[FREE]**
+- [ ] **6.1 Analytics: Cloudflare Web Analytics.** **[FREE]** Dropped: the privacy page now says there is no tracking.
   - What: page views, top pages, where visitors came from, devices. No cookies, no tracking of individuals, so no cookie banner needed.
   - How: Pages project > **Metrics** > **Web Analytics** > **Enable**. Cloudflare adds the snippet on the next deploy.
   - Why: you'll see whether recruiters open the Kaizen page or bounce from the home page. That's real data for deciding what to feature.

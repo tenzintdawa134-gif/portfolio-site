@@ -3,7 +3,7 @@
 Where the site stands right now. Read this first in a new chat, and update it at the end of every session.
 Why things were chosen: `docs/DECISIONS.md`. How to change things: `docs/EDITING.md`.
 
-**Last updated:** Dec 27, 2026
+**Last updated:** Dec 28, 2026
 
 ## Right now
 The site had a full check on Dec 27 and is ready except for Billy's contact details and resume. All work is on the branch `launch-ready`. It is **not merged into `main` and not online yet**.
@@ -14,10 +14,9 @@ To carry on from the other computer: `git fetch`, then `git switch launch-ready`
 - [ ] Billy saves the real resume as `assets/resume/Tenzin-Dawa-Resume.pdf` (no phone number or home address). Then fill in `resume` in `data/site.js`
 - [ ] `python3 scripts/check.py --launch` shows 0 to fix
 - [ ] Billy approves the merge into `main`
-- [ ] Billy picks the host. Cloudflare Pages is the suggestion: Workers & Pages > Create application > Get started or Continue to Pages > Import an existing Git repository.
-      Production branch `main`, no framework, build command empty, output directory `/`. Cloudflare now steers new projects to Workers. Pages still works and is what this site is set up for.
+- [ ] Billy sets up Cloudflare Pages (picked Dec 28). Every click is in `docs/GO_LIVE.md`
 - [ ] Put the live address in `url` in `data/site.js`, run `scripts/build.py`, push. This turns on share pictures, `sitemap.xml` and `robots.txt`
-- [ ] On the live site: open it on a real phone, check `/docs/HANDOFF.md`, `/showcase/metrics.md` and `/PROGRESS.md` don't open, and test a link in LinkedIn's Post Inspector
+- [ ] On the live site: run `python3 scripts/check_live.py [address]`, open it on a real phone, and test a link in LinkedIn's Post Inspector
 
 ## Good to know
 - The home page leads with MCP, Fantasy Agent and Seller. Kaizen and Concert are in the smaller list below.
@@ -29,7 +28,7 @@ To carry on from the other computer: `git fetch`, then `git switch launch-ready`
 - Two Kaizen fixes the site mentions (raising a limit, private screen time) are built and tested, but not switched on in its real database.
 
 ## Not tested yet
-- `_redirects` and `_headers` on the real Cloudflare site. The headers were tested locally
+- `_redirects` and `_headers` on the real Cloudflare site. Both were tested locally
 - A real phone. Phone sizes were tested in Chrome on the Mac
 - The scripts on a real Windows PC, and the new browser test on GitHub
 
@@ -39,6 +38,7 @@ To carry on from the other computer: `git fetch`, then `git switch launch-ready`
 - [ ] A two-minute narrated MCP video
 
 ## Session log
+- **Dec 28, 2026:** picked Cloudflare Pages. Added `docs/GO_LIVE.md` and a check for the live site. The local preview now hides planning files the way Cloudflare will.
 - **Dec 27, 2026:** full check. Hid the stand-in resume, refreshed old numbers, clips and the skills list, added Fantasy Agent, one skills table, `showcase/` and `docs/EXPLAIN_IT.md`. The checks now notice an old skills list and a wrong headline number.
 - **Dec 25, 2026:** checked the branch for private info and pushed it to GitHub.
 - **Dec 24, 2026:** rebuilt for the job search. Numbers and demos updated, a real page per project, three requirements docs, "Try to break it", new look, privacy note, stricter safety settings, number check and browser test.

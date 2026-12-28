@@ -82,5 +82,7 @@ Land an AI-focused Business Analyst role. A recruiter skimming on a phone should
 
 ## Hosting
 - Code: GitHub repo `portfolio-site`.
-- Host: Cloudflare Pages, connected to the repo. Push to `main` = live site. Push to any other branch = preview link.
+- Host: Cloudflare Pages. Setup steps: `docs/GO_LIVE.md`. Once connected: Push to `main` = live site. Push to any other branch = preview link.
+- After every push to `main`: `python3 scripts/check_live.py [live address]`.
+- Leave Cloudflare Web Analytics off: `_headers` blocks it and the privacy page says no tracking.
 - Build settings: framework preset None, no build command, output directory `/`.
