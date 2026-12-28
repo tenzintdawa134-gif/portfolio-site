@@ -130,6 +130,13 @@ window.SKILLS = {
   ],
   "fantasy-agent": [
     {
+      "skill": "Testing a projection against simple rules",
+      "category": 3,
+      "status": "tested",
+      "file": "model/evaluate.py",
+      "proof": "63.5% right on borderline players in 2025-26, against 57.2% for the higher average"
+    },
+    {
       "skill": "Backtesting without looking ahead",
       "category": 3,
       "status": "tested",
@@ -148,7 +155,7 @@ window.SKILLS = {
       "category": 2,
       "status": "built",
       "file": "agents/grader.py",
-      "proof": "Runs end to end on the invented season. No live calls graded yet"
+      "proof": "42 of 66 calls right on the invented season. No live calls graded yet"
     },
     {
       "skill": "Rule-based guardrails",
@@ -169,7 +176,7 @@ window.SKILLS = {
       "category": 1,
       "status": "tested",
       "file": "evals/verify_dashboard.py",
-      "proof": "Catches 5 of 5 planted bugs"
+      "proof": "Catches 6 of 6 planted bugs"
     },
     {
       "skill": "Automatic checks",
