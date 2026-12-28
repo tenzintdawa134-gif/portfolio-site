@@ -3,7 +3,8 @@
 Run:  python3 scripts/serve.py        then open http://localhost:8000
 Differences from "python3 -m http.server": pages never come from an old cached
 copy, bad links show 404.html, /kaizen opens kaizen.html, the safety settings in
-_headers are on, and only this computer can connect.
+_headers are on, planning files listed in _redirects bounce to the home page, and
+only this computer can connect.
 """
 import functools
 import http.server
@@ -17,6 +18,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SAFETY = [line.strip().split(": ", 1) for line in (ROOT / "_headers").read_text(encoding="utf-8").splitlines()
           if line.startswith("  ") and ": " in line]
 
+# "/docs/* / 302" lines from _redirects.
+HIDDEN = [line.split() for line in (ROOT / "_redirects").read_text(encoding="utf-8").splitlines()
+          if line.strip() and not line.startswith("#")]
+
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     # Windows can mislabel these file types, so name them here.
@@ -29,6 +34,17 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         for name, value in SAFETY:
             self.send_header(name, value)
         super().end_headers()
+
+    def send_head(self):
+        path = self.path.split("?")[0]
+        for source, target, code in HIDDEN:
+            if path == source or (source.endswith("*") and path.startswith(source[:-1])):
+                self.send_response(int(code))
+                self.send_header("Location", target)
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return None
+        return super().send_head()
 
     def translate_path(self, path):
         found = super().translate_path(path)
