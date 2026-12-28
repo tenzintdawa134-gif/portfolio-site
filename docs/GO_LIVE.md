@@ -6,7 +6,7 @@ Do the parts in order. Cloudflare publishes whatever is on `main`, and until par
 
 ## 1. Before Cloudflare
 
-- [ ] Billy: give Claude Code your public email and LinkedIn link (GitHub is in)
+- [ ] Billy: give Claude Code your public email (GitHub is in)
 - [ ] Claude Code: add them, run `python3 scripts/check.py --launch` until it says 0 to fix, then run the browser test
 - [ ] Billy: say yes to the push and the merge into `main`
 
@@ -54,6 +54,7 @@ Paste: `The site is at [address]. Finish docs/GO_LIVE.md.` Claude Code then:
 
 ## Good to know
 
+- **LinkedIn can come later.** The button stays hidden until you send the link.
 - **The resume can come later.** The site launches without it and hides the resume buttons. When you have a PDF with no phone number or home address, save it as `assets/resume/Tenzin-Dawa-Resume.pdf` and tell Claude Code.
 - **Leave Web Analytics off.** The site's safety settings would block it, and the privacy page says there's no tracking.
 - **Every branch you push gets its own public link.** Search engines are told to skip those, but anyone with the link can open one. To stop them: the project > **Settings** > **Build** > **Branch control**, then choose **None** for previews.

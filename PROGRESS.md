@@ -10,7 +10,7 @@ The site had a full check on Dec 27 and is ready except for Billy's contact deta
 To carry on from the other computer: `git fetch`, then `git switch launch-ready`, then `git pull --ff-only`. That only brings what has been pushed.
 
 ## Next, in order
-- [ ] Billy sends: public email and LinkedIn address (GitHub is in)
+- [ ] Billy sends: public email (GitHub is in)
 - [ ] `python3 scripts/check.py --launch` shows 0 to fix
 - [ ] Billy approves the merge into `main`
 - [ ] Billy sets up Cloudflare Pages (picked Dec 28). Every click is in `docs/GO_LIVE.md`
@@ -32,6 +32,7 @@ To carry on from the other computer: `git fetch`, then `git switch launch-ready`
 - The scripts on a real Windows PC, and the new browser test on GitHub
 
 ## Later, if Billy wants
+- [ ] Add the LinkedIn link: `linkedin` in `data/site.js`
 - [ ] Add the resume: save it as `assets/resume/Tenzin-Dawa-Resume.pdf` (no phone number or home address), then fill in `resume` in `data/site.js`
 - [ ] Put the MCP "Try to break it" demo online
 - [ ] One real result: 30 days of Kaizen, or one real shop on MCP

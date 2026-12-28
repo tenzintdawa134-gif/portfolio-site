@@ -223,8 +223,10 @@ def check_launch(site, projects):
     if "example.com" in site.get("email", "") or "@" not in site.get("email", ""):
         fails.append("email in data/site.js is still a placeholder")
     for key in ("linkedin", "github"):
-        if not links.get(key) or "YOUR-HANDLE" in links[key]:
+        if "YOUR-HANDLE" in links.get(key, ""):
             fails.append(f"{key} link in data/site.js is still a placeholder")
+        elif not links.get(key):
+            warns.append(f"launching without {key}, so its button is hidden. Fill it in in data/site.js when you have it")
     if not links.get("resume"):
         warns.append("launching without a resume, so its buttons are hidden. Fill in resume in data/site.js once you have the PDF")
     if not any(p.get("status") == "live" for p in projects):

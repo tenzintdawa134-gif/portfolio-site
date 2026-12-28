@@ -17,7 +17,7 @@ window.SITE = {
   // No resume PDF yet, so "resume" is empty and every resume button hides. Once it's saved in
   // assets/resume/, put this back: resume: "assets/resume/Tenzin-Dawa-Resume.pdf"
   links: {
-    linkedin: "https://www.linkedin.com/in/YOUR-HANDLE",
+    linkedin: "", // empty hides the button. Later: "https://www.linkedin.com/in/your-name"
     github: "https://github.com/tenzintdawa134-gif",
     resume: ""
   },
