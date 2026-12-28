@@ -14,8 +14,8 @@ window.SITE = {
   // TODO: replace these placeholders with your real ones.
   // Until you do, the live site hides those buttons instead of sending people to a dead end.
   email: "your.email@example.com",
-  // The PDF there now is a stand-in, so "resume" stays empty and every resume button hides. Once the
-  // real one is saved over it, put this back: resume: "assets/resume/Tenzin-Dawa-Resume.pdf"
+  // No resume PDF yet, so "resume" is empty and every resume button hides. Once it's saved in
+  // assets/resume/, put this back: resume: "assets/resume/Tenzin-Dawa-Resume.pdf"
   links: {
     linkedin: "https://www.linkedin.com/in/YOUR-HANDLE",
     github: "https://github.com/YOUR-HANDLE",

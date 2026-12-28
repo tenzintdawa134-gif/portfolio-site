@@ -226,7 +226,7 @@ def check_launch(site, projects):
         if not links.get(key) or "YOUR-HANDLE" in links[key]:
             fails.append(f"{key} link in data/site.js is still a placeholder")
     if not links.get("resume"):
-        fails.append("no resume yet: save the PDF, then fill in resume in data/site.js")
+        warns.append("launching without a resume, so its buttons are hidden. Fill in resume in data/site.js once you have the PDF")
     if not any(p.get("status") == "live" for p in projects):
         warns.append("no project is live yet")
 

@@ -6,12 +6,11 @@ Why things were chosen: `docs/DECISIONS.md`. How to change things: `docs/EDITING
 **Last updated:** Dec 28, 2026
 
 ## Right now
-The site had a full check on Dec 27 and is ready except for Billy's contact details and resume. All work is on the branch `launch-ready`. It is **not merged into `main` and not online yet**.
+The site had a full check on Dec 27 and is ready except for Billy's contact details. All work is on the branch `launch-ready`. It is **not merged into `main` and not online yet**.
 To carry on from the other computer: `git fetch`, then `git switch launch-ready`, then `git pull --ff-only`. That only brings what has been pushed.
 
 ## Next, in order
 - [ ] Billy sends: public email, LinkedIn address, GitHub address
-- [ ] Billy saves the real resume as `assets/resume/Tenzin-Dawa-Resume.pdf` (no phone number or home address). Then fill in `resume` in `data/site.js`
 - [ ] `python3 scripts/check.py --launch` shows 0 to fix
 - [ ] Billy approves the merge into `main`
 - [ ] Billy sets up Cloudflare Pages (picked Dec 28). Every click is in `docs/GO_LIVE.md`
@@ -33,12 +32,13 @@ To carry on from the other computer: `git fetch`, then `git switch launch-ready`
 - The scripts on a real Windows PC, and the new browser test on GitHub
 
 ## Later, if Billy wants
+- [ ] Add the resume: save it as `assets/resume/Tenzin-Dawa-Resume.pdf` (no phone number or home address), then fill in `resume` in `data/site.js`
 - [ ] Put the MCP "Try to break it" demo online
 - [ ] One real result: 30 days of Kaizen, or one real shop on MCP
 - [ ] A two-minute narrated MCP video
 
 ## Session log
-- **Dec 28, 2026:** picked Cloudflare Pages. Added `docs/GO_LIVE.md` and a check for the live site. The local preview now hides planning files the way Cloudflare will.
+- **Dec 28, 2026:** picked Cloudflare Pages, and chose to launch without a resume. Removed the stand-in PDF. Added `docs/GO_LIVE.md` and a check for the live site. The local preview now hides planning files the way Cloudflare will.
 - **Dec 27, 2026:** full check. Hid the stand-in resume, refreshed old numbers, clips and the skills list, added Fantasy Agent, one skills table, `showcase/` and `docs/EXPLAIN_IT.md`. The checks now notice an old skills list and a wrong headline number.
 - **Dec 25, 2026:** checked the branch for private info and pushed it to GitHub.
 - **Dec 24, 2026:** rebuilt for the job search. Numbers and demos updated, a real page per project, three requirements docs, "Try to break it", new look, privacy note, stricter safety settings, number check and browser test.

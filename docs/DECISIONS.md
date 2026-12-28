@@ -71,6 +71,7 @@ Billy asked for the best 2 or 3 projects up front, one skills table, and agents 
 
 ## Hosting (Dec 28, 2026)
 - **Cloudflare Pages, picked by Billy.** Free, and the safety and hidden-file settings were already written for it. GitHub Pages doesn't allow running an online business, and Vercel's free plan is for personal use only.
+- **Launch without a resume, picked by Billy.** The buttons stay hidden and the Resume page shows a short work history. The stand-in PDF is gone, so nobody can open it by its address.
 - **Merge first, connect second.** Cloudflare publishes `main`, which still has the old site.
 
 ## Verified before handoff
