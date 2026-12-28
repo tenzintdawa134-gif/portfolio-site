@@ -6,12 +6,11 @@ Why things were chosen: `docs/DECISIONS.md`. How to change things: `docs/EDITING
 **Last updated:** Dec 28, 2026
 
 ## Right now
-The site had a full check on Dec 27 and is ready except for Billy's contact details. All work is on the branch `launch-ready`. It is **not merged into `main` and not online yet**.
+The site had a full check on Dec 27 and is ready to launch with email and GitHub as the contact links. All work is on the branch `launch-ready`. It is **not merged into `main` and not online yet**.
 To carry on from the other computer: `git fetch`, then `git switch launch-ready`, then `git pull --ff-only`. That only brings what has been pushed.
 
 ## Next, in order
-- [ ] Billy sends: public email (GitHub is in)
-- [ ] `python3 scripts/check.py --launch` shows 0 to fix
+- [x] `python3 scripts/check.py --launch` shows 0 to fix
 - [ ] Billy approves the merge into `main`
 - [ ] Billy sets up Cloudflare Pages (picked Dec 28). Every click is in `docs/GO_LIVE.md`
 - [ ] Put the live address in `url` in `data/site.js`, run `scripts/build.py`, push. This turns on share pictures, `sitemap.xml` and `robots.txt`
@@ -22,7 +21,6 @@ To carry on from the other computer: `git fetch`, then `git switch launch-ready`
 - The site's own proof score is 6 of 10. Being online with a few real visitors would raise it most.
 - The repo is public so recruiters can see the code. The five project repos are private, and the pages say so.
 - `docs/PORTFOLIO_SHOWCASE.md` and `docs/INTERVIEW_NOTES.md` stay on Billy's computer. Git ignores them, so GitHub has no copy: back them up by hand.
-- Don't share the site before the contact links are real: visitors would have no way to reach Billy.
 - Two projects have product names the site doesn't use yet: Seller is "Sold From Home" and Concert Ticket Alerts is "FirstPing". The names show in their clips.
 - Two Kaizen fixes the site mentions (raising a limit, private screen time) are built and tested, but not switched on in its real database.
 

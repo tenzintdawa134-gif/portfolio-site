@@ -11,9 +11,8 @@ window.SITE = {
   // It turns on the preview picture when someone shares a link.
   url: "",
 
-  // TODO: replace these placeholders with your real ones.
-  // Until you do, the live site hides those buttons instead of sending people to a dead end.
-  email: "your.email@example.com",
+  // Public: anyone can see these. An empty link hides its button.
+  email: "tenzintdawa134@gmail.com",
   // No resume PDF yet, so "resume" is empty and every resume button hides. Once it's saved in
   // assets/resume/, put this back: resume: "assets/resume/Tenzin-Dawa-Resume.pdf"
   links: {
