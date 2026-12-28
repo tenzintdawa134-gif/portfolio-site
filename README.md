@@ -18,6 +18,7 @@ All prototypes, strongest proof first. None has real customers yet, so each numb
 | [Seller](seller-business-plan.html) | From "can you sell my couch?" to a priced listing, with a person approving every step. | **12.0%** typical miss on price | Made-up data |
 | [Kaizen](kaizen.html) | Level up a character with your friends. Doomscroll and you lose health. | **1,376** automatic tests in the project | Real |
 | [Concert Ticket Alerts](concert-ticket-alerts.html) | Buzzes your phone before the presale, so you don't pay resale prices. | **94 of 94** sales by followed artists got a reminder in time | Made-up data |
+| [Content Repurposing](content-repurposing.html) | Drop in a long video. It finds moments worth posting and cuts them into short captioned clips. You approve each one. | **18.1s** to write down 69 seconds of speech | Made-up data |
 <!-- /projects -->
 
 MCP, Seller and Kaizen each have a one-page requirements doc: who it's for, what it has to do, the test for each part, and what I left out.
@@ -42,6 +43,8 @@ Tested means there's a result. Built means it runs, with no result yet. Nothing 
 | MCP server and agent tools | 113 of 113 scripted test conversations end with the right thing saved. No real AI scored yet | tested | [MCP AI Business Tool](mcp-ai-business-tool.html), `server.py` |
 | Embedding search with a reranker | Right answer in the top three for 14 of 15 made-up questions, 0 of 15 with word rules | tested | [Seller](seller-business-plan.html), `rag/meaning.py` |
 | Cost routing between models, by rules | Estimate only: router $25.83 against $28.47 per 1,000 chats. No paid run yet | built | [MCP AI Business Tool](mcp-ai-business-tool.html), `aiface/chat.py` |
+| Speech, video and text pipeline | Writes down 69 seconds of made-up speech in 18.1 seconds, then makes each clip in about 2 to 3 seconds | tested | [Content Repurposing](content-repurposing.html), `pipeline.py` |
+| Fair evaluation against a random baseline | Favorites are saved before the tool looks for its own. Accuracy is not known until 5 real videos | built | [Content Repurposing](content-repurposing.html), `evals/score.py` |
 | **Data and machine learning** | | | |
 | Backtesting without looking ahead | +12.2 points a week over a sensible manager on five past seasons | tested | [Fantasy Agent](fantasy-agent.html), `evals/streaming_backtest.py` |
 | Confidence labels checked on held-back seasons | Strong weekly calls right 68.7%, the rest 57.2% | tested | [Fantasy Agent](fantasy-agent.html), `model/confidence.py` |

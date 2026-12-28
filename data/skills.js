@@ -130,6 +130,13 @@ window.SKILLS = {
   ],
   "fantasy-agent": [
     {
+      "skill": "Testing a projection against simple rules",
+      "category": 3,
+      "status": "tested",
+      "file": "model/evaluate.py",
+      "proof": "63.5% right on borderline players in 2025-26, against 57.2% for the higher average"
+    },
+    {
       "skill": "Backtesting without looking ahead",
       "category": 3,
       "status": "tested",
@@ -148,7 +155,7 @@ window.SKILLS = {
       "category": 2,
       "status": "built",
       "file": "agents/grader.py",
-      "proof": "Runs end to end on the invented season. No live calls graded yet"
+      "proof": "42 of 66 calls right on the invented season. No live calls graded yet"
     },
     {
       "skill": "Rule-based guardrails",
@@ -169,7 +176,7 @@ window.SKILLS = {
       "category": 1,
       "status": "tested",
       "file": "evals/verify_dashboard.py",
-      "proof": "Catches 5 of 5 planted bugs"
+      "proof": "Catches 6 of 6 planted bugs"
     },
     {
       "skill": "Automatic checks",
@@ -491,6 +498,43 @@ window.SKILLS = {
       "status": "tested",
       "file": "intake/ocr.py",
       "proof": "First scores: 24 of 24 tag facts, 12 of 20 receipt facts, 48 of 50 voice facts, pretend files"
+    }
+  ],
+  "content-repurposing": [
+    {
+      "skill": "Speech, video and text pipeline",
+      "category": 2,
+      "status": "tested",
+      "file": "pipeline.py",
+      "proof": "Writes down 69 seconds of made-up speech in 18.1 seconds, then makes each clip in about 2 to 3 seconds"
+    },
+    {
+      "skill": "Fair evaluation against a random baseline",
+      "category": 3,
+      "status": "built",
+      "file": "evals/score.py",
+      "proof": "Favorites are saved before the tool looks for its own. Accuracy is not known until 5 real videos"
+    },
+    {
+      "skill": "Human approval screen",
+      "category": 8,
+      "status": "tested",
+      "file": "review/jobs.py",
+      "proof": "6 of 6 browser checks pass at phone and desktop size, on made-up footage"
+    },
+    {
+      "skill": "Local web security",
+      "category": 7,
+      "status": "tested",
+      "file": "review/server.py",
+      "proof": "Tests refuse 9 kinds of unwanted request, and the phone code locks after 5 wrong tries"
+    },
+    {
+      "skill": "Automated checks",
+      "category": 6,
+      "status": "tested",
+      "file": ".github/workflows/checks.yml",
+      "proof": "82 tests and lint run on every push"
     }
   ]
 };

@@ -73,3 +73,8 @@ Billy asked for the best 2 or 3 projects up front, one skills table, and agents 
 - All 9 pages: no JS errors, no broken links, no missing files, no horizontal scroll at 320/375/1280px.
 - Works via `file://` and via a local server. Launch mode (`showDrafts: false`) hides drafts correctly.
 - `.claude/settings.json` is valid; `.gitignore` added; no em dashes in any file.
+
+## Content Repurposing page (Dec 28, 2026)
+- **Host: Cloudflare Pages,** picked by Billy. The site was already set up for it, and one address for every project beats a separate one.
+- **It goes last and isn't featured.** It has only seen made-up footage. Move it up after 5 real videos.
+- **The page shows a silent clip, not the tool.** The tool runs on Billy's Mac and is meant for private footage, so it never goes online.

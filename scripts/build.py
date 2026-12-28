@@ -257,6 +257,8 @@ SKILL_GROUPS = [
         ("mcp-ai-business-tool", "MCP server and agent tools"),
         ("seller-business-plan", "Embedding search with a reranker"),
         ("mcp-ai-business-tool", "Cost routing between models, by rules"),
+        ("content-repurposing", "Speech, video and text pipeline"),
+        ("content-repurposing", "Fair evaluation against a random baseline"),
     ]),
     ("Data and machine learning", [
         ("fantasy-agent", "Backtesting without looking ahead"),

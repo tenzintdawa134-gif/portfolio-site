@@ -18,6 +18,7 @@ SOURCES = {  # slug in data/projects.js: its folder names (Mac name, GitHub name
     "kaizen": (["kaizen"], "showcase/skills.json"),
     "concert-ticket-alerts": (["ConcertAlerts", "concert-alerts"], "showcase/skills.json"),
     "seller-business-plan": (["SellItForYou", "sell-it-for-you"], "seller/showcase/skills.json"),
+    "content-repurposing": (["content-repurposing"], "showcase/skills.json"),
 }
 
 

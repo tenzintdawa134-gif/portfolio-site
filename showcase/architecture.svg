@@ -6,7 +6,7 @@
     <rect x="340" y="270" width="510" height="120" rx="12" fill="#ffd84d"/>
   </g>
   <g font-size="21" font-weight="700">
-    <text x="50" y="100">Five project folders</text><text x="360" y="100">Data files</text><text x="650" y="100">build.py</text>
+    <text x="50" y="100">Six project folders</text><text x="360" y="100">Data files</text><text x="650" y="100">build.py</text>
     <text x="940" y="100">Plain web pages</text><text x="360" y="310">Checks, before every save</text>
   </g>
   <g font-size="16" fill="#45443f">

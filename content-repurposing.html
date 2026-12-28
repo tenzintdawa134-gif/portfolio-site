@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Made by scripts/build.py from the data folder. Change the data, not this file. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Content Repurposing · Tenzin Dawa</title>
+  <meta name="description" content="Drop in a long video. It finds moments worth posting and cuts them into short captioned clips. You approve each one.">
+  <meta name="theme-color" content="#f5f2ea">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <!-- share -->
+  <!-- /share -->
+</head>
+<body data-page="projects">
+  <div id="site-header"></div>
+
+  <main id="main" tabindex="-1">
+<article class="wrap project">
+<header class="project-hero">
+<a class="back" href="projects.html">All projects</a>
+<h1>Content Repurposing</h1>
+<p class="lede">Drop in a long video. It finds moments worth posting and cuts them into short captioned clips. You approve each one.</p>
+<p class="standing"><strong class="pill">Prototype</strong> Tested on made-up footage only. I won&#39;t know how good its picks are until I run 5 real videos.</p>
+<p class="my-part"><strong>My part:</strong> I decide what to build, write the rules, test it, and throw out what doesn&#39;t hold up. Claude Code writes most of the code.</p>
+<ul class="tags" aria-label="Skills"><li>Applied AI</li><li>Speech, text and video</li><li>Human approval</li></ul>
+</header>
+<section class="ps" id="results">
+<h2>Results</h2>
+<div class="ps-body"><ul class="stats"><li class="stat"><p class="stat-main"><strong>18.1s</strong> <span>to write down 69 seconds of speech</span></p><p class="stat-note">One run on an 8 GB laptop, with a computer voice. A busy laptop takes over a minute.</p><span class="chip chip--mock">Made-up data</span></li><li class="stat"><p class="stat-main"><strong>6 of 6</strong> <span>browser checks pass at phone and desktop size</span></p><p class="stat-note">From picking favorites to approving a clip. Not tried on a real phone yet.</p><span class="chip chip--mock">Made-up data</span></li><li class="stat"><p class="stat-main"><strong>82</strong> <span>automatic tests pass</span></p><p class="stat-note">They show it works. They don&#39;t show it picks good moments.</p><span class="chip chip--mock">Made-up data</span></li></ul></div>
+</section>
+<section class="ps" id="demo">
+<h2>See it work</h2>
+<div class="ps-body"><figure class="clip clip--portrait"><video controls muted playsinline preload="none" width="480" height="860" poster="assets/img/projects/content-repurposing/poster.webp" aria-label="Seven steps: a wide video, picking favorites, the tool&#39;s picks, its reasons, a caption fix, saying yes, and the finished tall clip"><source src="assets/img/projects/content-repurposing/demo.mp4" type="video/mp4"></video><figcaption>I pick first, it shows its picks, I fix a caption and say yes. A drawing stands in for a real video. 29 seconds, no sound.</figcaption></figure></div>
+</section>
+<section class="ps" id="problem">
+<h2>The problem</h2>
+<div class="ps-body"><p>I film long videos and never cut them up, because finding the good parts means watching all of it again. Paid tools do it by uploading your footage. I wanted mine to stay on my laptop.</p></div>
+</section>
+<section class="ps" id="built">
+<h2>What I built</h2>
+<div class="ps-body"><p>Three steps in a row. A speech model writes down every word with its time. Rules score the words, the loudness and any laughter. Then it cuts a tall clip, aims at the face and adds captions. I can fix a caption, trim it or move the crop, and nothing is ready to post until I say yes. Nothing gets uploaded.</p><h3>How it works</h3><ol class="flow"><li>Long video</li><li>Speech to text</li><li>Score the moments</li><li>Cut + caption</li><li>I approve</li></ol><div class="shots"><figure><img src="assets/img/projects/content-repurposing/before-after.webp" width="1600" height="820" alt="Before: one wide video. After: a tall clip aimed at the face, with a caption" loading="lazy"><figcaption>One wide video in, one captioned clip out. Made-up footage.</figcaption></figure><figure class="shot--portrait"><img src="assets/img/projects/content-repurposing/favorites.webp" width="375" height="812" alt="Phone screen asking for my favorite moments, with two already added" loading="lazy"><figcaption>My favorites come first. Its picks stay hidden until I save mine.</figcaption></figure><figure class="shot--portrait"><img src="assets/img/projects/content-repurposing/reasons.webp" width="375" height="812" alt="Phone screen with the reasons a clip was picked, plus trim, crop and caption controls" loading="lazy"><figcaption>Every pick says why, and every word can be fixed.</figcaption></figure></div></div>
+</section>
+<section class="ps" id="process">
+<h2>How I decided</h2>
+<div class="ps-body"><div class="process-item"><h3>Requirement: a score I can&#39;t fool myself with</h3><p>If I saw its picks first, I&#39;d start agreeing with them. So I save my favorites before it even looks for its own, and its score will sit next to random picking. The tradeoff: I have to watch the whole video once.</p></div><div class="process-item"><h3>Decision: rules I can read, not an AI judge</h3><p>Each pick comes with its reasons, and I can change a rule that&#39;s wrong. The tradeoff: a quiet story with none of the usual strong words can slip past.</p></div><div class="process-item"><h3>What broke: clips could give away where you film</h3><p>Phones save the GPS location inside a video, and my finished clips kept it. I caught it by inspecting a finished test file, before running any real footage. Now it&#39;s stripped out, and a test fails if it ever comes back.</p></div><div class="process-item"><h3>Still unknown: whether it&#39;s any good</h3><p>I wrote the test script, the rules and the labels, so a good score on them proves nothing. The demo&#39;s &quot;1 of 2 favorites&quot; isn&#39;t a result either.</p></div></div>
+</section>
+<section class="ps" id="learned">
+<h2>What I learned</h2>
+<div class="ps-body"><p>Decide how you&#39;ll grade it before you see the answers. And check the file, not just the picture: the worst bug here was one you couldn&#39;t see.</p><h3>What's next</h3><p>Run 5 of my own videos, publish the score next to random picking, and post 3 of the clips.</p></div>
+</section>
+<section class="ps" id="links">
+<h2>Look closer</h2>
+<div class="ps-body"><p>The code is private for now, and the tool runs on my laptop, so there&#39;s nothing to log in to. Happy to walk you through any part of it.</p><p><a class="link-arrow" href="skills.html">See the skills table</a></p></div>
+</section>
+<a class="next-project" href="mcp-ai-business-tool.html"><span>Next project</span><strong>MCP AI Business Tool</strong></a>
+</article>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="data/site.js"></script>
+  <script src="data/projects.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

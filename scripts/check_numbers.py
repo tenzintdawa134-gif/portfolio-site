@@ -61,6 +61,11 @@ ROWS = {
         ("exact names", rf"Exact names only: {N}", "{}"),
         ("clean listings", rf"\| Data quality pass rate \| {N}", "{}"),
     ],
+    "content-repurposing": [
+        ("speech written down", rf"\| Transcribing 69s of speech, processor \| {N}s", "{}s"),
+        ("browser checks", r"\| Browser checks [^|]*\| (\d+) of (\d+)", "{} of {}"),
+        ("automatic tests", rf"\| Automatic tests [^|]*\| {N} pass", "{}"),
+    ],
 }
 
 

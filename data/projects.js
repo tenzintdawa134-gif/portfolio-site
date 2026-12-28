@@ -285,5 +285,59 @@ window.PROJECTS = [
       { label: "Live demo", url: "" },
       { label: "GitHub", url: "" }
     ]
+  },
+
+  {
+    slug: "content-repurposing",
+    order: 6,
+    status: "live",
+    stage: "Prototype",
+    title: "Content Repurposing",
+    pitch: "Drop in a long video. It finds moments worth posting and cuts them into short captioned clips. You approve each one.",
+    proves: ["Applied AI", "Speech, text and video", "Human approval"],
+    thumb: { src: "assets/img/projects/content-repurposing/thumb.webp", alt: "A wide drawing of a person at a table, next to the tall captioned clip made from it" },
+    dataNote: "Tested on made-up footage only. I won't know how good its picks are until I run 5 real videos.",
+
+    results: [
+      { value: "18.1s", label: "to write down 69 seconds of speech", note: "One run on an 8 GB laptop, with a computer voice. A busy laptop takes over a minute.", data: "mock" },
+      { value: "6 of 6", label: "browser checks pass at phone and desktop size", note: "From picking favorites to approving a clip. Not tried on a real phone yet.", data: "mock" },
+      { value: "82", label: "automatic tests pass", note: "They show it works. They don't show it picks good moments.", data: "mock" }
+    ],
+
+    demo: {
+      video: "assets/img/projects/content-repurposing/demo.mp4",
+      poster: "assets/img/projects/content-repurposing/poster.webp",
+      portrait: true,
+      alt: "Seven steps: a wide video, picking favorites, the tool's picks, its reasons, a caption fix, saying yes, and the finished tall clip",
+      caption: "I pick first, it shows its picks, I fix a caption and say yes. A drawing stands in for a real video. 29 seconds, no sound."
+    },
+
+    problem: "I film long videos and never cut them up, because finding the good parts means watching all of it again. Paid tools do it by uploading your footage. I wanted mine to stay on my laptop.",
+
+    built: {
+      summary: "Three steps in a row. A speech model writes down every word with its time. Rules score the words, the loudness and any laughter. Then it cuts a tall clip, aims at the face and adds captions. I can fix a caption, trim it or move the crop, and nothing is ready to post until I say yes. Nothing gets uploaded.",
+      diagram: ["Long video", "Speech to text", "Score the moments", "Cut + caption", "I approve"],
+      screenshots: [
+        { src: "assets/img/projects/content-repurposing/before-after.webp", alt: "Before: one wide video. After: a tall clip aimed at the face, with a caption", caption: "One wide video in, one captioned clip out. Made-up footage." },
+        { src: "assets/img/projects/content-repurposing/favorites.webp", portrait: true, alt: "Phone screen asking for my favorite moments, with two already added", caption: "My favorites come first. Its picks stay hidden until I save mine." },
+        { src: "assets/img/projects/content-repurposing/reasons.webp", portrait: true, alt: "Phone screen with the reasons a clip was picked, plus trim, crop and caption controls", caption: "Every pick says why, and every word can be fixed." }
+      ]
+    },
+
+    process: [
+      { heading: "Requirement: a score I can't fool myself with", body: "If I saw its picks first, I'd start agreeing with them. So I save my favorites before it even looks for its own, and its score will sit next to random picking. The tradeoff: I have to watch the whole video once." },
+      { heading: "Decision: rules I can read, not an AI judge", body: "Each pick comes with its reasons, and I can change a rule that's wrong. The tradeoff: a quiet story with none of the usual strong words can slip past." },
+      { heading: "What broke: clips could give away where you film", body: "Phones save the GPS location inside a video, and my finished clips kept it. I caught it by inspecting a finished test file, before running any real footage. Now it's stripped out, and a test fails if it ever comes back." },
+      { heading: "Still unknown: whether it's any good", body: "I wrote the test script, the rules and the labels, so a good score on them proves nothing. The demo's \"1 of 2 favorites\" isn't a result either." }
+    ],
+
+    learned: "Decide how you'll grade it before you see the answers. And check the file, not just the picture: the worst bug here was one you couldn't see.",
+    next: "Run 5 of my own videos, publish the score next to random picking, and post 3 of the clips.",
+
+    linksNote: "The code is private for now, and the tool runs on my laptop, so there's nothing to log in to. Happy to walk you through any part of it.",
+    links: [
+      { label: "Live demo", url: "" },
+      { label: "GitHub", url: "" }
+    ]
   }
 ];
