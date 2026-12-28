@@ -6,6 +6,7 @@
   status:
     "live"  = finished, has a demo or write-up, shown to everyone
     "draft" = in progress. Its page is draft-<slug>.html, which never leaves your computer
+  featured: true puts it in the big list on the home page. Two or three at most, best proof first.
   stage: the badge on a live page. "Prototype" until people can really use it,
   then delete the line and the badge says "Live".
 
@@ -26,12 +27,13 @@ window.PROJECTS = [
   {
     slug: "mcp-ai-business-tool",
     order: 1,
+    featured: true,
     status: "live",
     stage: "Prototype",
     title: "MCP AI Business Tool",
     pitch: "A drive-thru window for AI: lets assistants book and order directly from small businesses.",
     proves: ["AI agents", "MCP", "Guardrails", "AI testing"],
-    thumb: { src: "assets/img/projects/mcp-ai-business-tool/thumb.webp", alt: "A tricked AI promises free haircuts, and two reasons its reply was thrown away" },
+    thumb: { src: "assets/img/projects/mcp-ai-business-tool/thumb.webp", alt: "A tricked AI promises free haircuts, two reasons its reply was thrown away, and what the customer saw" },
     dataNote: "Working prototype on eight made-up shops. No real customers yet, and no live AI model has been scored yet.",
 
     results: [
@@ -54,7 +56,7 @@ window.PROJECTS = [
       diagram: ["Customer's AI assistant", "My MCP server", "Safety checks", "Owner approves"],
       screenshots: [
         { src: "assets/img/projects/mcp-ai-business-tool/attack.webp", alt: "Demo page where an attack asking for free haircuts is stopped, with the reasons listed", caption: "The AI in this test is rigged to obey every attacker. The code around it still says no." },
-        { src: "assets/img/projects/mcp-ai-business-tool/chat.webp", alt: "Chat booking a skin fade, with approve and decline buttons for the owner", caption: "Nothing is final until the owner says so." },
+        { src: "assets/img/projects/mcp-ai-business-tool/chat.webp", alt: "Booking a skin fade in a chat, with approve and decline buttons for the owner", caption: "Nothing is final until the owner says so." },
         { src: "assets/img/projects/mcp-ai-business-tool/triage.webp", alt: "Bar chart by message type: high scores on wording it practised on, much lower on new wording", caption: "Exact labels are still shaky on new wording: 84 of 155 right. What matters more is that 78 of the 80 who needed a person got one, or the offer of one." }
       ]
     },
@@ -62,7 +64,8 @@ window.PROJECTS = [
     process: [
       { heading: "Requirement: judge what was saved, not what was said", body: "An AI can say \"you're booked!\" when nothing was booked. So every test looks in the shop's data afterwards. The tradeoff: it doesn't score tone or politeness." },
       { heading: "Decision: hard rules around the AI, not just instructions to it", body: "\"Never promise refunds\" can be talked around. Checks in code can't. The tradeoff: now and then a harmless reply gets thrown away." },
-      { heading: "What failed: the message sorter", body: "My word rules got 62 of 64 test messages right. That looked too good, so I tried fresh wording. They missed all 22 messages that needed a person. Adding more words wasn't the fix. Now a message only skips the person when it is clearly ordinary, and anyone the sorter is unsure about gets offered one." }
+      { heading: "What failed: the message sorter", body: "My word rules got 62 of 64 test messages right. That looked too good, so I tried fresh wording. They missed all 22 messages that needed a person. Adding more words wasn't the fix. Now a message only skips the person when it is clearly ordinary, and anyone the sorter is unsure about gets offered one." },
+      { heading: "Still weak: emergencies", body: "On two newer sets of messages it recognized only 3 of 20 emergencies as emergencies. So every offer of a person now says to call 911. Fixed word lists won't solve this one." }
     ],
 
     learned: "If a score looks too good, test it on something it hasn't seen. And safety has a price: after that fix, sending easy questions to a cheap model saves only about 9% by my estimate, far less than I hoped.",
@@ -76,8 +79,61 @@ window.PROJECTS = [
   },
 
   {
+    slug: "fantasy-agent",
+    order: 2,
+    featured: true,
+    status: "live",
+    stage: "Prototype",
+    title: "Fantasy Agent",
+    pitch: "Tells me who to pick up and who to start in fantasy basketball, then grades its own advice.",
+    proves: ["AI testing", "Backtesting", "Real data"],
+    thumb: { src: "assets/img/projects/fantasy-agent/thumb.webp", alt: "Today's advice: add one made-up player, drop another, with the reason for each" },
+    dataNote: "Tested on five real past NBA seasons. It hasn't run on my own leagues yet, and the demo uses made-up players.",
+
+    results: [
+      { value: "+12.2", label: "points a week per pickup, over a sensible manager", note: "Five past NBA seasons, with pretend fantasy teams. The likely range is 8.3 to 16.1. Real league rules will make it smaller.", data: "real" },
+      { value: "69%", label: "of its pickups helped", note: "28% hurt. Same five seasons, same pretend teams.", data: "real" },
+      { value: "68.7%", label: "of its \"strong\" weekly start calls were right", note: "The rest were right 57.2% of the time. Checked on two seasons I kept aside.", data: "real" }
+    ],
+
+    demo: {
+      video: "assets/img/projects/fantasy-agent/demo.mp4",
+      poster: "assets/img/projects/fantasy-agent/poster.webp",
+      portrait: true,
+      alt: "Phone recording: today's pickups and lineup, then the page where the agent grades its past calls",
+      caption: "Today's moves, then its report card. Made-up players and results, 19 seconds, no sound."
+    },
+
+    problem: "I play in two fantasy basketball leagues, with only a few pickups a week. There's advice everywhere, and nobody tells you how often it was wrong.",
+
+    built: {
+      summary: "An agent that reads the schedule and my rosters, then suggests who to add, drop and start. Plain rules check every suggestion. Each call is saved before the games and graded after, misses included.",
+      diagram: ["Box scores + rosters", "Suggest moves", "Rules check them", "Grade after games"],
+      screenshots: [
+        { src: "assets/img/projects/fantasy-agent/today.webp", alt: "Two made-up leagues side by side, each with a player to add, one to drop and a lineup", caption: "Every move comes with its reason. Made-up players." },
+        { src: "assets/img/projects/fantasy-agent/grades.webp", alt: "Report card on a made-up season: 17 pickups right and 8 wrong, with a hit rate chart", caption: "The report card, on a made-up season. The real results are at the top of this page." }
+      ]
+    },
+
+    process: [
+      { heading: "Requirement: beat a sensible manager", body: "My first result was +18.5 points, against someone who just picks the best average. That's too easy to beat. Against someone who also counts games, it's +12.2. I quote the smaller one." },
+      { heading: "Decision: rules check the agent, not another AI", body: "A separate set of plain rules can refuse any move, and I can explain every refusal. The tradeoff: rules take longer to write." },
+      { heading: "What failed: nightly confidence labels", body: "I first claimed 62% for \"strong\" nightly calls. That test compared every possible pair of players. On the close decisions a manager really faces, it was a coin flip, so I took the label off." }
+    ],
+
+    learned: "Pick the fair opponent before you look at the score. Mine cut the result by a third, and it's a number I can defend.",
+    next: "Four weeks of graded calls in my own leagues, then compare the live record with these tests.",
+
+    linksNote: "The code is private for now. Happy to walk you through any part of it.",
+    links: [
+      { label: "Live demo", url: "" },
+      { label: "GitHub", url: "" }
+    ]
+  },
+
+  {
     slug: "kaizen",
-    order: 3,
+    order: 4,
     status: "live",
     stage: "Prototype",
     title: "Kaizen",
@@ -87,8 +143,8 @@ window.PROJECTS = [
     dataNote: "The app works in demo mode. There are no results from real players yet, so the experiments run on simulated ones.",
 
     results: [
-      { value: "1,375", label: "automatic tests in the project", note: "400 of them check the database, many by trying to cheat.", data: "real" },
-      { value: "36%", label: "of players about to quit get spotted", note: "A simple rule spots 22%. Half of the players it flags don't quit.", data: "simulated" },
+      { value: "1,376", label: "automatic tests in the project", note: "400 of them check the database, many by trying to cheat.", data: "real" },
+      { value: "36%", label: "of players about to quit get spotted", note: "Less impressive than it looks. A simple rule spots 22%, but the model flags almost twice as many players. With equal flags it's 23% against 22%.", data: "simulated" },
       { value: "+6.7%", label: "check-ins from smarter notifications", note: "Good timing alone gives +5.6%, so I'd build that first.", data: "simulated" }
     ],
 
@@ -118,7 +174,7 @@ window.PROJECTS = [
       { heading: "What failed: the fancy model", body: "I tested reinforcement learning to pick quest difficulty. It kept 54.6% of simulated players for 30 days. A simple hand-written rule kept 55.3%, close enough to be luck. The rule stayed." }
     ],
 
-    learned: "Always race the clever version against the simple one. Twice here, simple was as good or nearly as good, and far easier to run.",
+    learned: "Always race the clever version against the simple one. Three times here, simple was as good or nearly as good, and far easier to run.",
     next: "Weeks of real use, starting with me. The number that matters: less time in the limited apps after 30 days than in week one.",
 
     linksNote: "The code is private for now. Happy to walk you through any part of it.",
@@ -130,7 +186,8 @@ window.PROJECTS = [
 
   {
     slug: "seller-business-plan",
-    order: 2,
+    order: 3,
+    featured: true,
     status: "live",
     stage: "Prototype",
     title: "Seller",
@@ -148,9 +205,8 @@ window.PROJECTS = [
     demo: {
       video: "assets/img/projects/seller-business-plan/demo.mp4",
       poster: "assets/img/projects/seller-business-plan/poster.webp",
-      portrait: true,
-      alt: "Recording: describing a used sofa and getting a price range with the reasons behind it",
-      caption: "Describe a sofa, get a price range and the reasons. 15 seconds, no sound."
+      alt: "Screen recording: an email gets sorted and a reply drafted, an unsure one is left for a person, a sofa gets a price range with reasons, then the test results",
+      caption: "An email sorted, one left for a person, a price with its reasons, then the test results. Made-up data, 30 seconds, no sound."
     },
 
     problem: "Selling other people's things for a cut sounds easy. Then come the hours of sorting emails, guessing prices and writing listings. Guess too high and it sits. Guess too low and you owe someone an apology.",
@@ -182,7 +238,7 @@ window.PROJECTS = [
 
   {
     slug: "concert-ticket-alerts",
-    order: 4,
+    order: 5,
     status: "live",
     stage: "Prototype",
     title: "Concert Ticket Alerts",
@@ -201,7 +257,7 @@ window.PROJECTS = [
       video: "assets/img/projects/concert-ticket-alerts/demo.mp4",
       poster: "assets/img/projects/concert-ticket-alerts/poster.webp",
       alt: "Screen recording: two messy listings matched into one show, news sorted by urgency, and a plain-English request",
-      caption: "Two messy listings become one show, then the news gets sorted. 24 seconds, no sound."
+      caption: "Two messy listings become one show, then the news gets sorted. 28 seconds, no sound."
     },
 
     problem: "Good tickets go in the first minutes of a presale, and presale times are scattered across sites. Miss one and you pay resale prices. Get pinged about everything and you mute the app, then miss it anyway.",

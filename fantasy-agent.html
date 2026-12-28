@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Made by scripts/build.py from the data folder. Change the data, not this file. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fantasy Agent · Tenzin Dawa</title>
+  <meta name="description" content="Tells me who to pick up and who to start in fantasy basketball, then grades its own advice.">
+  <meta name="theme-color" content="#f5f2ea">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <!-- share -->
+  <!-- /share -->
+</head>
+<body data-page="projects">
+  <div id="site-header"></div>
+
+  <main id="main" tabindex="-1">
+<article class="wrap project">
+<header class="project-hero">
+<a class="back" href="projects.html">All projects</a>
+<h1>Fantasy Agent</h1>
+<p class="lede">Tells me who to pick up and who to start in fantasy basketball, then grades its own advice.</p>
+<p class="standing"><strong class="pill">Prototype</strong> Tested on five real past NBA seasons. It hasn&#39;t run on my own leagues yet, and the demo uses made-up players.</p>
+<p class="my-part"><strong>My part:</strong> I decide what to build, write the rules, test it, and throw out what doesn&#39;t hold up. Claude Code writes most of the code.</p>
+<ul class="tags" aria-label="Skills"><li>AI testing</li><li>Backtesting</li><li>Real data</li></ul>
+</header>
+<section class="ps" id="results">
+<h2>Results</h2>
+<div class="ps-body"><ul class="stats"><li class="stat"><p class="stat-main"><strong>+12.2</strong> <span>points a week per pickup, over a sensible manager</span></p><p class="stat-note">Five past NBA seasons, with pretend fantasy teams. The likely range is 8.3 to 16.1. Real league rules will make it smaller.</p><span class="chip chip--real">Real</span></li><li class="stat"><p class="stat-main"><strong>69%</strong> <span>of its pickups helped</span></p><p class="stat-note">28% hurt. Same five seasons, same pretend teams.</p><span class="chip chip--real">Real</span></li><li class="stat"><p class="stat-main"><strong>68.7%</strong> <span>of its &quot;strong&quot; weekly start calls were right</span></p><p class="stat-note">The rest were right 57.2% of the time. Checked on two seasons I kept aside.</p><span class="chip chip--real">Real</span></li></ul></div>
+</section>
+<section class="ps" id="demo">
+<h2>See it work</h2>
+<div class="ps-body"><figure class="clip clip--portrait"><video controls muted playsinline preload="none" width="375" height="812" poster="assets/img/projects/fantasy-agent/poster.webp" aria-label="Phone recording: today&#39;s pickups and lineup, then the page where the agent grades its past calls"><source src="assets/img/projects/fantasy-agent/demo.mp4" type="video/mp4"></video><figcaption>Today&#39;s moves, then its report card. Made-up players and results, 19 seconds, no sound.</figcaption></figure></div>
+</section>
+<section class="ps" id="problem">
+<h2>The problem</h2>
+<div class="ps-body"><p>I play in two fantasy basketball leagues, with only a few pickups a week. There&#39;s advice everywhere, and nobody tells you how often it was wrong.</p></div>
+</section>
+<section class="ps" id="built">
+<h2>What I built</h2>
+<div class="ps-body"><p>An agent that reads the schedule and my rosters, then suggests who to add, drop and start. Plain rules check every suggestion. Each call is saved before the games and graded after, misses included.</p><h3>How it works</h3><ol class="flow"><li>Box scores + rosters</li><li>Suggest moves</li><li>Rules check them</li><li>Grade after games</li></ol><div class="shots"><figure><img src="assets/img/projects/fantasy-agent/today.webp" width="1000" height="704" alt="Two made-up leagues side by side, each with a player to add, one to drop and a lineup" loading="lazy"><figcaption>Every move comes with its reason. Made-up players.</figcaption></figure><figure><img src="assets/img/projects/fantasy-agent/grades.webp" width="1000" height="704" alt="Report card on a made-up season: 17 pickups right and 8 wrong, with a hit rate chart" loading="lazy"><figcaption>The report card, on a made-up season. The real results are at the top of this page.</figcaption></figure></div></div>
+</section>
+<section class="ps" id="process">
+<h2>How I decided</h2>
+<div class="ps-body"><div class="process-item"><h3>Requirement: beat a sensible manager</h3><p>My first result was +18.5 points, against someone who just picks the best average. That&#39;s too easy to beat. Against someone who also counts games, it&#39;s +12.2. I quote the smaller one.</p></div><div class="process-item"><h3>Decision: rules check the agent, not another AI</h3><p>A separate set of plain rules can refuse any move, and I can explain every refusal. The tradeoff: rules take longer to write.</p></div><div class="process-item"><h3>What failed: nightly confidence labels</h3><p>I first claimed 62% for &quot;strong&quot; nightly calls. That test compared every possible pair of players. On the close decisions a manager really faces, it was a coin flip, so I took the label off.</p></div></div>
+</section>
+<section class="ps" id="learned">
+<h2>What I learned</h2>
+<div class="ps-body"><p>Pick the fair opponent before you look at the score. Mine cut the result by a third, and it&#39;s a number I can defend.</p><h3>What's next</h3><p>Four weeks of graded calls in my own leagues, then compare the live record with these tests.</p></div>
+</section>
+<section class="ps" id="links">
+<h2>Look closer</h2>
+<div class="ps-body"><p>The code is private for now. Happy to walk you through any part of it.</p><p><a class="link-arrow" href="skills.html">See the skills table</a></p></div>
+</section>
+<a class="next-project" href="seller-business-plan.html"><span>Next project</span><strong>Seller</strong></a>
+</article>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="data/site.js"></script>
+  <script src="data/projects.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

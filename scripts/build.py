@@ -7,6 +7,7 @@ Run it after changing anything in data/. It writes <slug>.html and
 <slug>-requirements.html, puts the share preview tags on every page once
 data/site.js has the site's address, and makes sitemap.xml. Drafts become
 draft-<slug>.html, which git ignores, so they never leave this computer.
+It also writes the skills table into skills.html, and both tables in README.md.
 Needs Node to read the data files, nothing else.
 """
 import html
@@ -187,7 +188,7 @@ def project_page(site, p, projects, reqs, skills):
     more = f'<p>{esc(p["linksNote"])}</p>' if p.get("linksNote") else ""
     more += f'<div class="link-row">{links}</div>' if links else ""
     if skills.get(p["slug"]):
-        more += '<p><a class="link-arrow" href="skills.html">See every skill in this project, with its proof</a></p>'
+        more += '<p><a class="link-arrow" href="skills.html">See the skills table</a></p>'
     live = sorted((q for q in projects if q["status"] == "live"), key=lambda q: q["order"])
     others = [q for q in live if q["slug"] != p["slug"]]
     after = [q for q in others if q["order"] > p["order"]] or others
@@ -238,6 +239,94 @@ def requirements_page(site, p, r):
     return shell(site, page_name(p) + "-requirements", title, "What it has to do, how each part was tested, and what I left out.", main, p["status"] == "draft")
 
 
+# ---------- skills table ----------
+
+# Which skills to show, in order, by project and exact name in data/skills.js. Short on purpose:
+# lead with the two roles that fit best instead of claiming everything.
+SKILL_GROUPS = [
+    ("AI business analysis", [
+        ("seller-business-plan", "Business rules turned into tested requirements"),
+        ("mcp-ai-business-tool", "Human approval before anything is final"),
+        ("mcp-ai-business-tool", "Message triage and error analysis"),
+        ("kaizen", "A/B testing, standard and Bayesian"),
+        ("kaizen", "Reinforcement learning (Q-learning, PPO), tested against a simple rule and turned down"),
+    ]),
+    ("Applied AI", [
+        ("mcp-ai-business-tool", "Evals for an AI product"),
+        ("mcp-ai-business-tool", "Guardrails and red-teaming"),
+        ("mcp-ai-business-tool", "MCP server and agent tools"),
+        ("seller-business-plan", "Embedding search with a reranker"),
+        ("mcp-ai-business-tool", "Cost routing between models, by rules"),
+    ]),
+    ("Data and machine learning", [
+        ("fantasy-agent", "Backtesting without looking ahead"),
+        ("fantasy-agent", "Confidence labels checked on held-back seasons"),
+        ("seller-business-plan", "Price prediction with explanations"),
+        ("concert-ticket-alerts", "Entity matching across sources"),
+        ("concert-ticket-alerts", "Data quality checks"),
+    ]),
+]
+
+
+def skill_rows(projects, reqs, skills):
+    """[(group, [(skill, proof, status, project title, page, file)])]"""
+    by_slug = {p["slug"]: p for p in projects}
+    items = [i for r in reqs.values() for i in r["items"]]
+    counts = ", ".join(f"{sum(i['status'] == k for i in items)} {label.lower()}" for k, label in REQ_LABEL.items())
+    first = next(iter(reqs))
+    out = []
+    for group, picks in SKILL_GROUPS:
+        rows = []
+        if not out:
+            rows.append(("Requirements with a pass or fail test", f"{len(items)} requirements across {len(reqs)} projects: {counts}",
+                         "tested", by_slug[first]["title"] + ": requirements", first + "-requirements.html", "data/requirements.js"))
+        for slug, name in picks:
+            s = next((s for s in skills.get(slug, []) if s["skill"] == name), None)
+            if not s:
+                raise RuntimeError(f"'{name}' is no longer in {slug}'s skills. Fix SKILL_GROUPS in scripts/build.py")
+            rows.append((name, s["proof"], s["status"], by_slug[slug]["title"], page_name(by_slug[slug]) + ".html", s["file"]))
+        out.append((group, rows))
+    return out
+
+
+def skills_html(groups):
+    # The roles keep it a real table for screen readers when the phone layout stacks it.
+    head = "".join(f'<th scope="col" role="columnheader">{h}</th>' for h in ("Skill", "The number", "Status", "Proof"))
+    body = ""
+    for group, rows in groups:
+        body += (f'<tbody role="rowgroup">\n<tr class="skills-group" role="row"><th colspan="4" scope="colgroup" role="columnheader">{esc(group)}</th></tr>\n')
+        for name, proof, status, title, page, file in rows:
+            body += (f'<tr role="row"><th scope="row" role="rowheader">{esc(name)}</th><td role="cell">{esc(proof)}</td>'
+                     f'<td role="cell"><span class="chip chip--{status}">{status.capitalize()}</span></td>'
+                     f'<td role="cell"><a href="{page}">{esc(title)}</a><code>{esc(file)}</code></td></tr>\n')
+        body += "</tbody>\n"
+    return (f'<table class="skills" role="table" aria-label="Skills, with the proof for each">\n<thead role="rowgroup"><tr role="row">{head}</tr></thead>\n{body}</table>\n')
+
+
+def skills_markdown(site, groups):
+    base = (site.get("url") or "").rstrip("/")
+    out = "| Skill | The number | Status | Proof |\n| --- | --- | --- | --- |\n"
+    for group, rows in groups:
+        out += f"| **{group}** | | | |\n"
+        for name, proof, status, title, page, file in rows:
+            link = f"{base}/{page[:-5]}" if base else page
+            out += f"| {name} | {proof} | {status} | [{title}]({link}), `{file}` |\n"
+    return out
+
+
+def projects_markdown(site, projects):
+    base = (site.get("url") or "").rstrip("/")
+    out = "| Project | What it does | One result | Data |\n| --- | --- | --- | --- |\n"
+    for p in sorted((p for p in projects if p["status"] == "live"), key=lambda p: p["order"]):
+        r, link = p["results"][0], f"{base}/{p['slug']}" if base else p["slug"] + ".html"
+        out += f"| [{p['title']}]({link}) | {p['pitch']} | **{r['value']}** {r['label']} | {DATA_LABEL[r['data']]} |\n"
+    return out
+
+
+def between(text, marker, inner):
+    return re.sub(rf"(<!-- {marker} -->\n).*?(<!-- /{marker} -->)", lambda m: m[1] + inner + m[2], text, flags=re.S)
+
+
 # ---------- everything ----------
 
 def outputs():
@@ -255,9 +344,13 @@ def outputs():
         tags = share_tags(site, name, title, desc)
         out[f"{name}.html"] = re.sub(r"  <!-- share -->\n.*?  <!-- /share -->",
                                      lambda _: f"  <!-- share -->\n{tags}  <!-- /share -->", text, flags=re.S)
+    groups = skill_rows(projects, reqs, skills)
+    out["skills.html"] = between(out["skills.html"], "skills", skills_html(groups))
+    readme = between((ROOT / "README.md").read_text(encoding="utf-8"), "projects", projects_markdown(site, projects))
+    out["README.md"] = between(readme, "skills", skills_markdown(site, groups))
     url = (site.get("url") or "").rstrip("/")
     if url:
-        names = [n for n in ROOT_PAGES] + [f[:-5] for f in out if f[:-5] not in ROOT_PAGES and not f.startswith("draft-")]
+        names = [n for n in ROOT_PAGES] + [f[:-5] for f in out if f.endswith(".html") and f[:-5] not in ROOT_PAGES and not f.startswith("draft-")]
         rows = "".join(f"  <url><loc>{esc(url)}/{'' if n == 'index' else n}</loc></url>\n" for n in names)
         out["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                               f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}</urlset>\n')

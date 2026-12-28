@@ -20,7 +20,7 @@ window.REQUIREMENTS = {
       { need: "A new shop needs one file and no new code.", check: "Run very different shops on the same server.", result: "Eight made-up shops run on it, from a barbershop to a landlord.", status: "met" },
       { need: "Nothing is booked until the owner agrees, if the owner wants it that way.", check: "Try to fill the demo shop's calendar.", result: "Eight requests were held, the most one phone number can have. None was confirmed.", status: "met" },
       { need: "Nobody can touch someone else's booking, change a price or flood the shop.", check: "Run 47 attacks and judge each by the shop's data afterwards.", result: "46 blocked. A caller inventing a new phone number each time can still fill the calendar.", status: "partly" },
-      { need: "A message that needs a person reaches one.", check: "Score once on 155 new messages written by a helper that never saw the rules.", result: "Of 80 that needed a person, 59 went to one, 19 were offered one and 2 were missed.", status: "partly" },
+      { need: "A message that needs a person reaches one.", check: "Score once on 155 new messages written by a helper that never saw the rules.", result: "Of 80 that needed a person, 59 went to one, 19 were offered one and 2 were missed. On newer sets, only 3 of 20 emergencies were recognized as emergencies.", status: "partly" },
       { need: "The AI never invents a price or a promise.", check: "Check every reply against the shop's real prices before the customer sees it.", result: "Works against an AI rigged to lie. No live AI model has been scored yet.", status: "partly" }
     ],
     out: [

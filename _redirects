@@ -1,6 +1,7 @@
 # Cloudflare Pages: keep planning files off the live site (they stay on GitHub).
 /docs/* / 302
 /scripts/* / 302
+/showcase/* / 302
 /.claude/* / 302
 /.github/* / 302
 /CLAUDE.md / 302

@@ -60,8 +60,12 @@
       "</div></a></li>";
   }
 
+  // data-projects="featured" lists the strongest ones, "more" the rest, and "" all of them.
   Array.prototype.forEach.call(document.querySelectorAll("[data-projects]"), function (el) {
-    el.innerHTML = projects.map(projectHTML).join("");
+    var which = el.getAttribute("data-projects");
+    el.innerHTML = projects.filter(function (p) {
+      return !which || (which === "featured") === !!p.featured;
+    }).map(projectHTML).join("");
   });
 
   // ---------- header + footer ----------

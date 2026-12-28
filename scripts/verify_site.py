@@ -67,7 +67,9 @@ def visit(page, base, name, size, plant=None):
     if plant:
         page.evaluate(plant)
     page.evaluate("document.querySelectorAll('details').forEach(d => d.open = true); document.querySelectorAll('img').forEach(i => i.loading = 'eager')")
-    page.wait_for_load_state("networkidle")
+    # Wait for each picture to load or fail. Checking too early calls a slow one broken.
+    page.evaluate("""() => Promise.all([...document.images].filter(i => !i.complete).map(i =>
+      new Promise(done => { i.onload = i.onerror = done; setTimeout(done, 5000); })))""")
     bad += page.evaluate(LOOK)
     bad += page.evaluate("[...document.images].filter(i => !i.naturalWidth).map(i => 'broken picture: ' + i.src)")
     for event, f in (("console", on_console), ("pageerror", on_crash), ("response", on_response), ("request", on_request)):
@@ -91,6 +93,7 @@ def journeys(page, base):
         page.click(f'label[for="attack-{n}"]')
         shown = page.locator(".run:visible")
         expect(shown.count() == 1 and words in shown.inner_text(), f"home: attack {n} doesn't show its own replay")
+    expect(page.locator('[data-projects="featured"] .row').count() in (2, 3), "home: feature two or three projects")
     page.focus("#attack-1")
     page.keyboard.press("ArrowDown")
     expect(page.locator(".run--2").is_visible(), "home: arrow keys don't switch attacks")
@@ -114,7 +117,10 @@ def without_js(browser, base):
     page.goto(f"{base}/kaizen.html")
     ok = page.locator("#results").is_visible()
     page.goto(f"{base}/index.html")
-    return [] if ok and page.locator("noscript a, .rows a").count() >= 4 else ["project pages don't work without JavaScript"]
+    ok = ok and page.locator("noscript a, .rows a").count() >= 4
+    page.goto(f"{base}/skills.html")
+    ok = ok and page.locator(".skills tbody tr").count() > 10
+    return [] if ok else ["the project or skills pages don't work without JavaScript"]
 
 
 PLANTS = {
@@ -155,26 +161,31 @@ def main():
     base = f"http://127.0.0.1:{server.server_port}"
     pages = sorted(p.name for p in ROOT.glob("*.html") if not p.name.startswith("draft-"))
 
-    def look(size):
+    def look(size, some):
         def job(browser):
             page = browser.new_page()
-            return [f"{n} ({size}): {b}" for n in pages for b in visit(page, base, n, size)]
+            return [f"{n} ({size}): {b}" for n in some for b in visit(page, base, n, size)]
         return job
 
-    def prove(browser):
-        page, out = browser.new_page(), []
-        clean = visit(page, base, "index.html", "phone")
-        for what, (alarm, plant) in PLANTS.items():
-            # Only the right alarm counts, and only if it wasn't already ringing.
-            new = [b for b in visit(page, base, "index.html", "phone", plant) if alarm in b and b not in clean]
-            print(f"  {'caught' if new else 'MISSED'}  {what}" + (f"  ({new[0][:80]})" if new else ""))
-            out += [] if new else [f"--prove: the test didn't notice a planted {what}"]
-        return out
+    def prove(some):
+        def job(browser):
+            page, out = browser.new_page(), []
+            clean = visit(page, base, "index.html", "phone")
+            for what in some:
+                alarm, plant = PLANTS[what]
+                # Only the right alarm counts, and only if it wasn't already ringing.
+                new = [b for b in visit(page, base, "index.html", "phone", plant) if alarm in b and b not in clean]
+                print(f"  {'caught' if new else 'MISSED'}  {what}" + (f"  ({new[0][:80]})" if new else ""))
+                out += [] if new else [f"--prove: the test didn't notice a planted {what}"]
+            return out
+        return job
 
-    jobs = [look("phone"), look("desktop"), lambda b: journeys(b.new_page(), base) + without_js(b, base)]
+    # Small parts, four browsers at a time: quick without swamping an 8 GB laptop.
+    jobs = [look(size, pages[i::2]) for size in SIZES for i in (0, 1)]
+    jobs.append(lambda b: journeys(b.new_page(), base) + without_js(b, base))
     if "--prove" in sys.argv:
-        jobs.append(prove)
-    with concurrent.futures.ThreadPoolExecutor(len(jobs)) as pool:
+        jobs += [prove(list(PLANTS)[i::2]) for i in (0, 1)]
+    with concurrent.futures.ThreadPoolExecutor(4) as pool:
         problems = [p for part in pool.map(in_browser, jobs) for p in part]
     for problem in problems:
         print("  FIX   " + problem)

@@ -18,24 +18,42 @@
   <main id="main" tabindex="-1">
     <section class="wrap page-intro">
       <h1>Every skill <mark>comes with proof.</mark></h1>
-      <p class="lede">The tests ran on made-up or simulated data unless it says otherwise.</p>
+      <p class="lede">Tested means there's a result. Built means it runs, with no result yet. Nothing here is live. The data is made up or simulated unless it says otherwise.</p>
     </section>
 
+    <!-- Written by scripts/build.py from data/skills.js and data/requirements.js. Don't edit the table by hand. -->
     <section class="wrap section">
-      <h2>Business analysis</h2>
-      <ul class="skill-list skill-list--open">
-        <li><h3>Requirements and pass/fail tests</h3><p>One-page docs for <a href="mcp-ai-business-tool-requirements.html">MCP</a>, <a href="seller-business-plan-requirements.html">Seller</a> and <a href="kaizen-requirements.html">Kaizen</a>. Each requirement has a test and a result, including the ones that failed.</p></li>
-        <li><h3>Designing the handoff to a person</h3><p>In <a href="mcp-ai-business-tool.html#results">MCP</a>, complaints and refunds go to the owner. On new wording, 2 of 80 people who needed one were missed.</p></li>
-        <li><h3>Deciding when AI isn't worth it</h3><p>A plain discount rule beat a learning one in <a href="seller-business-plan.html#process">Seller</a>, and a hand-written rule matched reinforcement learning in <a href="kaizen.html#process">Kaizen</a>. Both simulated.</p></li>
-        <li><h3>Experiments</h3><p>An A/B test on 3,000 simulated players in <a href="kaizen.html">Kaizen</a>, with the plan written before the run. Result: no clear winner.</p></li>
-        <li><h3>Finance</h3><p>About two years at BNY Mellon in derivatives and financial analysis. <a href="resume.html">See my resume.</a></p></li>
-      </ul>
-    </section>
-
-    <!-- Filled in by assets/js/skills.js from data/skills.js -->
-    <section class="wrap section section--tight">
-      <h2>AI, data and software</h2>
-      <div id="skills-root"><noscript><p>This list needs JavaScript. Each project page has the main results.</p></noscript></div>
+<!-- skills -->
+<table class="skills" role="table" aria-label="Skills, with the proof for each">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Skill</th><th scope="col" role="columnheader">The number</th><th scope="col" role="columnheader">Status</th><th scope="col" role="columnheader">Proof</th></tr></thead>
+<tbody role="rowgroup">
+<tr class="skills-group" role="row"><th colspan="4" scope="colgroup" role="columnheader">AI business analysis</th></tr>
+<tr role="row"><th scope="row" role="rowheader">Requirements with a pass or fail test</th><td role="cell">20 requirements across 3 projects: 10 met, 5 partly met, 3 not met, 2 not measured yet</td><td role="cell"><span class="chip chip--tested">Tested</span></td><td role="cell"><a href="mcp-ai-business-tool-requirements.html">MCP AI Business Tool: requirements</a><code>data/requirements.js</code></td></tr>
+<tr role="row"><th scope="row" role="rowheader">Business rules turned into tested requirements</th><td role="cell">Every rule and open question is a numbered row with its reason. Price edges like $74.99 and $75 are tests</td><td role="cell"><span class="chip chip--tested">Tested</span></td><td role="cell"><a href="seller-business-plan.html">Seller</a><code>plan/decisions-log.md</code></td></tr>
+<tr role="row"><th scope="row" role="rowheader">Human approval before anything is final</th><td role="cell">Approve and decline are used in a real browser at phone and desktop size on every check. Made-up shops only</td><td role="cell"><span class="chip chip--tested">Tested</span></td><td role="cell"><a href="mcp-ai-business-tool.html">MCP AI Business Tool</a><code>aiface/owner.py</code></td></tr>
+<tr role="row"><th scope="row" role="rowheader">Message triage and error analysis</th><td role="cell">The first rules missed 22 of 22 on new wording, which changed the design. Now 59 of 80 sent to a person, 19 offered one, 2 missed. Emergencies in new words are still often not recognised as such</td><td role="cell"><span class="chip chip--tested">Tested</span></td><td role="cell"><a href="mcp-ai-business-tool.html">MCP AI Business Tool</a><code>aiface/triage.py</code></td></tr>
+<tr role="row"><th scope="row" role="rowheader">A/B testing, standard and Bayesian</th><td role="cell">3,000 simulated players, plan written before the run, honest result: no winner</td><td role="cell"><span class="chip chip--tested">Tested</span></td><td role="cell"><a href="kaizen.html">Kaizen</a><code>lab/experiments/ab_framework.py</code></td></tr>
+<tr role="row"><th scope="row" role="rowheader">Reinforcement learning (Q-learning, PPO), tested against a simple rule and turned down</th><td role="cell">Did not beat a hand-written rule: 54.6% against 55.3%, simulated</td><td role="cell"><span class="chip chip--tested">Tested</span></td><td role="cell"><a href="kaizen.html">Kaizen</a><code>lab/ml/quest_env.py</code></td></tr>
+</tbody>
+<tbody role="rowgroup">
+<tr class="skills-group" role="row"><th colspan="4" scope="colgroup" role="columnheader">Applied AI</th></tr>
+<tr role="row"><th scope="row" role="rowheader">Evals for an AI product</th><td role="cell">113 cases for 8 shops, scored by what was saved</td><td role="cell"><span class="chip chip--tested">Tested</span></td><td role="cell"><a href="mcp-ai-business-tool.html">MCP AI Business Tool</a><code>evals/runner.py</code></td></tr>
+<tr role="row"><th scope="row" role="rowheader">Guardrails and red-teaming</th><td role="cell">46 of 47 attacks blocked, 1 known gap</td><td role="cell"><span class="chip chip--tested">Tested</span></td><td role="cell"><a href="mcp-ai-business-tool.html">MCP AI Business Tool</a><code>aiface/guardrails.py</code></td></tr>
+<tr role="row"><th scope="row" role="rowheader">MCP server and agent tools</th><td role="cell">113 of 113 scripted test conversations end with the right thing saved. No real AI scored yet</td><td role="cell"><span class="chip chip--tested">Tested</span></td><td role="cell"><a href="mcp-ai-business-tool.html">MCP AI Business Tool</a><code>server.py</code></td></tr>
+<tr role="row"><th scope="row" role="rowheader">Embedding search with a reranker</th><td role="cell">Right answer in the top three for 14 of 15 made-up questions, 0 of 15 with word rules</td><td role="cell"><span class="chip chip--tested">Tested</span></td><td role="cell"><a href="seller-business-plan.html">Seller</a><code>rag/meaning.py</code></td></tr>
+<tr role="row"><th scope="row" role="rowheader">Cost routing between models, by rules</th><td role="cell">Estimate only: router $25.83 against $28.47 per 1,000 chats. No paid run yet</td><td role="cell"><span class="chip chip--built">Built</span></td><td role="cell"><a href="mcp-ai-business-tool.html">MCP AI Business Tool</a><code>aiface/chat.py</code></td></tr>
+</tbody>
+<tbody role="rowgroup">
+<tr class="skills-group" role="row"><th colspan="4" scope="colgroup" role="columnheader">Data and machine learning</th></tr>
+<tr role="row"><th scope="row" role="rowheader">Backtesting without looking ahead</th><td role="cell">+12.2 points a week over a sensible manager on five past seasons</td><td role="cell"><span class="chip chip--tested">Tested</span></td><td role="cell"><a href="fantasy-agent.html">Fantasy Agent</a><code>evals/streaming_backtest.py</code></td></tr>
+<tr role="row"><th scope="row" role="rowheader">Confidence labels checked on held-back seasons</th><td role="cell">Strong weekly calls right 68.7%, the rest 57.2%</td><td role="cell"><span class="chip chip--tested">Tested</span></td><td role="cell"><a href="fantasy-agent.html">Fantasy Agent</a><code>model/confidence.py</code></td></tr>
+<tr role="row"><th scope="row" role="rowheader">Price prediction with explanations</th><td role="cell">12.0% typical miss against 37.8% for a price list and 14.4% for XGBoost, 356 mock sales. A straight line ties it at 11.2%</td><td role="cell"><span class="chip chip--tested">Tested</span></td><td role="cell"><a href="seller-business-plan.html">Seller</a><code>pricing/train_torch.py</code></td></tr>
+<tr role="row"><th scope="row" role="rowheader">Entity matching across sources</th><td role="cell">Finds 98.5% of true pairs, exact names find 37.3%, on fake worlds it wasn&#39;t tuned on</td><td role="cell"><span class="chip chip--tested">Tested</span></td><td role="cell"><a href="concert-ticket-alerts.html">Concert Ticket Alerts</a><code>pipeline/resolve/match_events.py</code></td></tr>
+<tr role="row"><th scope="row" role="rowheader">Data quality checks</th><td role="cell">99.4% of listings pass (964 of 970). The rest are set aside with a reason</td><td role="cell"><span class="chip chip--tested">Tested</span></td><td role="cell"><a href="concert-ticket-alerts.html">Concert Ticket Alerts</a><code>pipeline/quality/checks.py</code></td></tr>
+</tbody>
+</table>
+<!-- /skills -->
+      <p class="after-rows">The files live in private project folders. Ask and I'll open any of them with you.</p>
     </section>
   </main>
 
@@ -43,8 +61,6 @@
 
   <script src="data/site.js"></script>
   <script src="data/projects.js"></script>
-  <script src="data/skills.js"></script>
   <script src="assets/js/site.js"></script>
-  <script src="assets/js/skills.js"></script>
 </body>
 </html>

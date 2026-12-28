@@ -10,7 +10,8 @@ import html
 import re
 import sys
 
-from sync_skills import ROOT, SOURCES
+import build
+from sync_skills import ROOT, SOURCES, render
 
 N = r"([\d.,]+%?)"
 # slug: [(what it is, where to find it in metrics.md, how the site writes it)]
@@ -22,13 +23,23 @@ ROWS = {
         ("sent to a person", r"Needed a person: sent to one \|[^|]*\| \**(\d+) of", "{} went to"),
         ("offered a person", r"answered, and offered one \|[^|]*\| \**(\d+) of", "{} were offered one"),
         ("right label", r"\| Right label \|[^|]*\| \**(\d+) of (\d+)", "{} of {} right"),
+        ("emergencies recognized", r"\*\*Emergencies seen as an emergency\*\* \|.*\| (\d+) of (\d+) \|", "{} of {} emergencies"),
         ("document search", r"\| Heading \(used\) \| (\d+) of (\d+)", "{} of {} questions"),
+    ],
+    "fantasy-agent": [
+        ("lead over a sensible manager", rf"Number to quote: \+{N} points a week", "+{}"),
+        ("likely range", rf"Likely range: \+{N} to \+{N}", "{} to {}"),
+        ("pickups that helped", rf"pickup helped {N} of the time", "{}"),
+        ("pickups that hurt", rf"of the time and hurt {N}", "{} hurt"),
+        ("strong calls", rf"\| Points, locked weekly \| \*\*{N}\*\*", "{}"),
+        ("other calls", rf"\| Points, locked weekly \|[^|]*\| {N}", "{}"),
     ],
     "kaizen": [
         ("automatic tests", rf"\| Automatic tests \| {N}", "{}"),
         ("database tests", rf"\| Database security tests \| {N}", "{} database tests"),
         ("quitters found", rf"\(recall\) \| {N}", "{}"),
         ("quitters, simple rule", rf"\(recall\) \|[^|]*, {N} simple rule", "{}"),
+        ("quitters, equal flags", rf"flagging as many as the rule \| {N} neural network, [\d.]+% gradient boosting, {N}", "{} against {}"),
         ("bandit", rf"\| Bandit \(Thompson sampling\) \| \+{N}", "+{}"),
         ("timing alone", rf"\| Good timing alone, no learning \| \+{N}", "{}"),
         ("learning model", rf"\| PPO \| {N}", "{}"),
@@ -71,6 +82,7 @@ def compare(metrics, page, rows):
 def run():
     """(problems, notes)"""
     fails, notes = [], []
+    headlines = {p["slug"]: [r["value"] for r in p.get("results") or [] if r.get("value")] for p in build.load()[1]}
     for slug, rows in ROWS.items():
         folders, skills = SOURCES[slug]
         paths = [ROOT.parent / f / skills.replace("skills.json", "metrics.md") for f in folders]
@@ -82,7 +94,16 @@ def run():
         for name in (f"{slug}.html", f"{slug}-requirements.html"):
             if (ROOT / name).is_file():
                 page += re.sub(r"<[^>]+>", "", html.unescape((ROOT / name).read_text(encoding="utf-8")))
-        fails += [f"{slug}: {b}" for b in compare(source.read_text(encoding="utf-8"), page, rows)]
+        metrics = source.read_text(encoding="utf-8")
+        fails += [f"{slug}: {b}" for b in compare(metrics, page, rows)]
+        # The big numbers must be in metrics.md as written, even if the right one also appears further down the page.
+        fails += [f"{slug}: the headline '{v}' isn't in metrics.md" for v in headlines.get(slug, [])
+                  if not re.search(r"(?<![\d.,])" + re.escape(v) + r"(?![\d%]|\.\d)", metrics)]
+    try:
+        if render() != (ROOT / "data/skills.js").read_text(encoding="utf-8"):
+            fails.append("the skills table is older than the projects. Run scripts/sync_skills.py, then scripts/build.py")
+    except SystemExit:
+        notes.append("skills table not compared, a project folder isn't on this computer")
     return fails, notes
 
 

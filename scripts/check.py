@@ -211,6 +211,13 @@ def check_projects(projects):
                 fails.append(f"{slug}: a screenshot needs alt text")
 
 
+def check_resume(site):
+    """An empty link hides the buttons. A stand-in PDF would reach a recruiter."""
+    link = site.get("links", {}).get("resume")
+    if link and (not (ROOT / link).is_file() or (ROOT / link).stat().st_size < 5000):
+        fails.append('the resume PDF is a placeholder. Set resume: "" in data/site.js until the real one is saved')
+
+
 def check_launch(site, projects):
     links = site.get("links", {})
     if "example.com" in site.get("email", "") or "@" not in site.get("email", ""):
@@ -218,9 +225,8 @@ def check_launch(site, projects):
     for key in ("linkedin", "github"):
         if not links.get(key) or "YOUR-HANDLE" in links[key]:
             fails.append(f"{key} link in data/site.js is still a placeholder")
-    pdf = ROOT / links.get("resume", "missing")
-    if not pdf.is_file() or pdf.stat().st_size < 5000:
-        fails.append("the resume PDF is still the placeholder")
+    if not links.get("resume"):
+        fails.append("no resume yet: save the PDF, then fill in resume in data/site.js")
     if not any(p.get("status") == "live" for p in projects):
         warns.append("no project is live yet")
 
@@ -233,6 +239,7 @@ def main():
     check_pages()
     if projects is not None:
         check_projects(projects)
+        check_resume(site)
         if LAUNCH:
             check_launch(site, projects)
     for w in warns:
