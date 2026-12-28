@@ -59,6 +59,16 @@ Everything decided while planning the portfolio site (claude.ai chat, Dec 2, 202
 - **Fonts live on the site.** JetBrains Mono is gone, and visitors' browsers no longer contact Google.
 - **Interview notes stay private,** in a file git ignores.
 
+## Full check (Dec 27, 2026)
+Billy asked for the best 2 or 3 projects up front, one skills table, and agents only when they have something real.
+
+- **Order by proof: MCP, Fantasy Agent, Seller, then Kaizen and Concert in a smaller list.** Fantasy Agent joined because it was tested on five real NBA seasons. The other agents wait: grant-finder has real listings but no clip, and the housing one has read a single real ad.
+- **One short skills table replaces the list of 46.** It leads with AI business analysis and applied AI. The cost: some skills no longer show anywhere on the site.
+- **The table names the proving file, even though the code is private.** A name says where to look without giving anything away. Before, file names were left out.
+- **"Built" skills can appear now, marked as built.** Before, only tested ones did.
+- **What was wrong:** the resume button handed visitors a stand-in PDF. The skills list was days old and nothing noticed. Three demo clips showed old designs. Kaizen's "36% of quitters spotted" left out that the model flags almost twice as many players as the rule it beats.
+- **The number check had a hole.** A wrong headline passed if the right number appeared further down the page. Found by planting one. Now each headline must match the project's own results.
+
 ## Verified before handoff
 - All 9 pages: no JS errors, no broken links, no missing files, no horizontal scroll at 320/375/1280px.
 - Works via `file://` and via a local server. Launch mode (`showDrafts: false`) hides drafts correctly.

@@ -29,10 +29,12 @@ Land an AI-focused Business Analyst role. A recruiter skimming on a phone should
 - **After any change in `data/`, run `python3 scripts/build.py`.** It writes `<slug>.html` and `<slug>-requirements.html`. Never edit those by hand. The site itself still has no build step: the finished pages are in git.
 - Project pages keep this fixed order: 1. title + pitch, 2. results, 3. demo, 4. problem, 5. what I built, 6. process, 7. learned + next, 8. links.
 - `scripts/check_numbers.py` fails when a number on the site no longer matches the project's `showcase/metrics.md`. `check.py` runs it.
-- `data/skills.js` is made by `python3 scripts/sync_skills.py` from the project folders next to this one. Don't edit it by hand. `skills.html` + `assets/js/skills.js` show only tested skills.
-- `assets/js/site.js` injects header and footer, fills `[data-link]`, and lists projects into `[data-projects]`.
+- `data/skills.js` is made by `python3 scripts/sync_skills.py` from the project folders next to this one. Don't edit it by hand. `build.py` writes the skills table into `skills.html` and `README.md`. `SKILL_GROUPS` in `build.py` picks the rows. Each row shows its file, number and status (built, tested or live).
+- `assets/js/site.js` injects header and footer, fills `[data-link]`, and lists projects into `[data-projects]` (`featured: true` in `projects.js` puts one in the big list on the home page, two or three at most).
 - "Try to break it" on the home page is a replay of recorded output from the MCP demo. Never write its lines by hand.
 - No inline styles or scripts: the safety settings in `_headers` block them. `serve.py` sends the same settings.
+- `showcase/` holds the README clip, screenshots, diagram and the site's own numbers. `showcase/capture.py` remakes them.
+- An empty `resume` in `data/site.js` hides the resume buttons until the real PDF is saved.
 - Placeholder contact links (`YOUR-HANDLE`, `example.com`) are hidden from visitors by `site.js` until real ones go in.
 - Add `?view=public` to any local address to see the page exactly as visitors will.
 - Text in orange uses `--accent-text`. `--accent` is for fills and big shapes only (too light for small text).

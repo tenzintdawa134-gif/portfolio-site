@@ -6,7 +6,7 @@ On Windows, type `py` instead of `python3`.
 1. Change the file.
 2. `python3 scripts/build.py` rebuilds the project pages. Needed after any change in `data/`.
 3. `python3 scripts/check.py` looks for mistakes.
-4. `uv run --no-project --with playwright python scripts/verify_site.py` opens every page in a real browser (about 15 seconds).
+4. `uv run --no-project --with playwright python scripts/verify_site.py` opens every page in a real browser (under a minute).
 
 ## Where things are
 | To change | Edit |
@@ -17,9 +17,11 @@ On Windows, type `py` instead of `python3`.
 | Colors, fonts, spacing | `assets/css/styles.css`, variables at the top |
 | The menu and footer | `assets/js/site.js` |
 | Home, About, Resume, Skills, Privacy | the `.html` file with that name |
-| Resume | replace `assets/resume/Tenzin-Dawa-Resume.pdf`, same name, no phone number or home address |
+| Resume | save it as `assets/resume/Tenzin-Dawa-Resume.pdf` (no phone number or home address), then fill in `resume` in `data/site.js`. While that is empty, the resume buttons hide |
+| Which projects lead the home page | `featured: true` in `data/projects.js`, two or three at most |
+| Which skills are in the table | `SKILL_GROUPS` in `scripts/build.py` |
 
-Never edit `<project>.html` or `data/skills.js` by hand. Scripts make them, so your change would be lost.
+Never edit `<project>.html`, `data/skills.js`, the skills table or the two tables in `README.md` by hand. Scripts make them, so your change would be lost.
 
 ## Add a project
 1. In `data/projects.js`, copy the whole Kaizen entry and change it. `slug` becomes the address (`/your-slug`).
@@ -32,4 +34,6 @@ Never edit `<project>.html` or `data/skills.js` by hand. Scripts make them, so y
 1. `python3 scripts/check_numbers.py` lists numbers that no longer match.
 2. Fix them in `data/projects.js` and `data/requirements.js`.
 3. The three attacks on the home page are recorded output from the MCP demo (`aiface/demo.py`, Dec 24, 2026). If that demo's answers change, record them again. Don't write them by hand.
-4. `python3 scripts/sync_skills.py` refreshes the Skills page, then run `build.py`.
+4. `python3 scripts/sync_skills.py` copies the newest skills, then run `build.py`. The check says when this is needed.
+5. If a project changed its look, replace its clip and pictures too. No check can see that.
+6. `uv run --no-project --with playwright python showcase/capture.py` remakes the README clip, the share picture and the speed numbers.
