@@ -6,7 +6,7 @@ Do the parts in order. Cloudflare publishes whatever is on `main`, and until par
 
 ## 1. Before Cloudflare
 
-- [ ] Billy: give Claude Code your public email, LinkedIn link and GitHub link
+- [ ] Billy: give Claude Code your public email and LinkedIn link (GitHub is in)
 - [ ] Claude Code: add them, run `python3 scripts/check.py --launch` until it says 0 to fix, then run the browser test
 - [ ] Billy: say yes to the push and the merge into `main`
 

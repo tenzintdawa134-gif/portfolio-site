@@ -10,7 +10,7 @@ The site had a full check on Dec 27 and is ready except for Billy's contact deta
 To carry on from the other computer: `git fetch`, then `git switch launch-ready`, then `git pull --ff-only`. That only brings what has been pushed.
 
 ## Next, in order
-- [ ] Billy sends: public email, LinkedIn address, GitHub address
+- [ ] Billy sends: public email and LinkedIn address (GitHub is in)
 - [ ] `python3 scripts/check.py --launch` shows 0 to fix
 - [ ] Billy approves the merge into `main`
 - [ ] Billy sets up Cloudflare Pages (picked Dec 28). Every click is in `docs/GO_LIVE.md`

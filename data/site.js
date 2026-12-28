@@ -18,7 +18,7 @@ window.SITE = {
   // assets/resume/, put this back: resume: "assets/resume/Tenzin-Dawa-Resume.pdf"
   links: {
     linkedin: "https://www.linkedin.com/in/YOUR-HANDLE",
-    github: "https://github.com/YOUR-HANDLE",
+    github: "https://github.com/tenzintdawa134-gif",
     resume: ""
   },
 
