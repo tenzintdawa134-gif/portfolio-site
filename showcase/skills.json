@@ -1,0 +1,10 @@
+{
+  "project": "Portfolio site",
+  "data": "real",
+  "skills": [
+    {"skill": "Testing AI-built work in a real browser", "category": 6, "evidence": "scripts/verify_site.py", "proof": "Catches 7 of 7 planted bugs (showcase/metrics.md)", "status": "tested"},
+    {"skill": "Numbers traced to their source", "category": 5, "evidence": "scripts/check_numbers.py", "proof": "Fails when a project's result changes. Its first version missed a wrong headline, now fixed (docs/DECISIONS.md)", "status": "tested"},
+    {"skill": "Requirements with a pass or fail test", "category": 8, "evidence": "data/requirements.js", "proof": "20 requirements across 3 projects, 3 of them not met and marked so", "status": "tested"},
+    {"skill": "Fast static site with no tracking", "category": 1, "evidence": "_headers, assets/css/styles.css", "proof": "Main content after 0.9 s on a slowed-down phone, 137 KB (showcase/metrics.md)", "status": "tested"}
+  ]
+}
