@@ -2,13 +2,13 @@
 
 Checked against Cloudflare's own guides on Dec 28, 2026. Free, no card needed. If a button has a different name, stop and ask Claude Code.
 
-Do the parts in order. Cloudflare publishes whatever is on `main`, and until part 1 is done that's an old version of the site.
+Do the parts in order. Cloudflare publishes whatever is on `main`. Part 1 is done, so `main` has the new site.
 
 ## 1. Before Cloudflare
 
 - [x] Email and GitHub link are in
 - [x] Claude Code: `python3 scripts/check.py --launch` says 0 to fix, and the browser test passes
-- [ ] Billy: say yes to the push and the merge into `main`
+- [x] Billy: say yes to the push and the merge into `main`
 
 ## 2. Your Cloudflare account
 
